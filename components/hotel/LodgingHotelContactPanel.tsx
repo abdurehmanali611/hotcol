@@ -89,8 +89,8 @@ export function LodgingHotelContactPanel() {
         title="Guest call center"
         description={
           displayName
-            ? `Primary number is required. Guests dial from the HotCol Room phone icon next to Exit. If you add a second line, guests choose which to call. Property: ${displayName}.`
-            : "Primary number is required. Guests dial from the HotCol Room phone icon next to Exit. If you add a second line, guests choose which to call."
+            ? `Primary number is required. Guests dial from the HostPilot Room phone icon next to Exit. If you add a second line, guests choose which to call. Property: ${displayName}.`
+            : "Primary number is required. Guests dial from the HostPilot Room phone icon next to Exit. If you add a second line, guests choose which to call."
         }
         icon={<Phone className="h-4 w-4" />}
         accent={LODGING_ACCENTS.primary}

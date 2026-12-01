@@ -15,7 +15,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "HotCol",
+  title: "HostPilot",
   description: "Hotel Management System",
 };
 

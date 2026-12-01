@@ -141,8 +141,8 @@ export function SignupPricingSummary({
                     ? "Current rates from Apex (setup and yearly). These amounts are saved with your registration."
                     : "Current rates from Apex (setup and quarterly). These amounts are saved with your registration."
                   : isLodging
-                    ? "One-time setup plus yearly billing (4× quarterly rate). Saved with your registration for HotCol monitoring."
-                    : "One-time setup plus quarterly billing. Saved with your registration for HotCol monitoring."}
+                    ? "One-time setup plus yearly billing (4× quarterly rate). Saved with your registration for HostPilot monitoring."
+                    : "One-time setup plus quarterly billing. Saved with your registration for HostPilot monitoring."}
             </p>
           </div>
         </div>

@@ -1,4 +1,4 @@
-"""Sync expanded lodging Prisma block across HotCol repos."""
+"""Sync expanded lodging Prisma block across HostPilot repos."""
 from pathlib import Path
 
 OLD_START = (
@@ -440,7 +440,7 @@ model lodging_rate_plan {
   @@unique([HotelName, name])
 }
 
-/// Guest complaint from HotCol Room portal.
+/// Guest complaint from HostPilot Room portal.
 model lodging_guest_complaint {
   id         Int      @id @default(autoincrement())
   HotelName  String
@@ -465,7 +465,7 @@ model lodging_guest_complaint {
   @@index([roomNumber])
 }
 
-/// Guest stay rating from HotCol Room portal (one per stay).
+/// Guest stay rating from HostPilot Room portal (one per stay).
 model lodging_guest_rating {
   id          Int      @id @default(autoincrement())
   HotelName   String

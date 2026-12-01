@@ -1,6 +1,6 @@
-/** HotCol system + Apex Solution branding (public/assets). */
+/** HostPilot system + Apex Solution branding (public/assets). */
 export const HOTCOL_SYSTEM = {
-  name: "HotCol",
+  name: "HostPilot",
   logoPath: "/assets/favicon.jpg",
 } as const;
 

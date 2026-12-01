@@ -411,7 +411,7 @@ export default function SignUp() {
                             loading={salesAgentsLoading}
                           />
                           <p className={cn("text-xs", AUTH_MUTED)}>
-                            Skip this if you found HotCol yourself.
+                            Skip this if you found HostPilot yourself.
                           </p>
                           <FormMessage />
                         </FormItem>

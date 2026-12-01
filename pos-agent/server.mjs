@@ -82,7 +82,7 @@ function tableLabel(ticket) {
 
 function propertyName(ticket) {
   return (
-    String(ticket.propertyName || ticket.hotelName || "").trim() || "HotCol"
+    String(ticket.propertyName || ticket.hotelName || "").trim() || "HostPilot"
   );
 }
 

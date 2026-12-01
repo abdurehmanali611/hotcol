@@ -1,5 +1,5 @@
 /**
- * HotCol — Sales Workflow Guide (EN + AM). Run:
+ * HostPilot — Sales Workflow Guide (EN + AM). Run:
  *   node scripts/generate-sales-workflow-pdf.mjs
  */
 import { jsPDF } from "jspdf";
@@ -41,7 +41,7 @@ function footer() {
   doc.setFont("helvetica", "normal");
   doc.setFontSize(8);
   doc.setTextColor(130);
-  doc.text(`HotCol — Sales Workflow Guide · Page ${page}`, pageW / 2, pageH - 8, { align: "center" });
+  doc.text(`HostPilot — Sales Workflow Guide · Page ${page}`, pageW / 2, pageH - 8, { align: "center" });
   doc.setTextColor(0);
 }
 function newPage() { footer(); doc.addPage(); page++; y = margin; }
@@ -153,7 +153,7 @@ doc.rect(0, 70, pageW, 3, "F");
 doc.setTextColor(255);
 doc.setFont("helvetica", "bold");
 doc.setFontSize(30);
-doc.text("HotCol", margin, 34);
+doc.text("HostPilot", margin, 34);
 doc.setFontSize(15);
 doc.setFont("helvetica", "normal");
 doc.text("Complete System Workflow Guide for Sales", margin, 46);
@@ -165,7 +165,7 @@ doc.setTextColor(30);
 doc.setFont("helvetica", "normal");
 doc.setFontSize(11);
 para(
-  "This guide explains the whole HotCol platform for our sales representatives. It covers the 6 HotCol applications, how a property uses them day to day, and the exact workflows you can present to clients — in English and Amharic, side by side.",
+  "This guide explains the whole HostPilot platform for our sales representatives. It covers the 6 HostPilot applications, how a property uses them day to day, and the exact workflows you can present to clients — in English and Amharic, side by side.",
 );
 para("ይህ መመሪያ የሆትኮልን ፕላትፎርም በሙሉ ለሽያጭ ቡድናችን ያስረዳል። ስድስቱን የሆትኮል መተግበሪያዎች፣ አንድ ሆቴል ወይም ካፌ በየቀኑ እንዴት እንደሚጠቀምባቸው እና ለደንበኞች ልታቀርቡት የሚችሉትን የስራ ፍሰቶች በእንግሊዝኛና በአማርኛ ያብራራል።", ETH, 11, 30);
 doc.setFont("helvetica", "italic");
@@ -175,9 +175,9 @@ doc.text(`Apex Solution · ${new Date().toLocaleDateString("en-GB", { year: "num
 newPage();
 
 // ================= 1. OVERVIEW =================
-band("1. What is HotCol?  /  ሆትኮል ምንድነው?");
+band("1. What is HostPilot?  /  ሆትኮል ምንድነው?");
 para(
-  "HotCol is a multi-property hospitality management platform for hotels, cafes & restaurants. One company signs up once and gets a suite of connected applications that share one database: staff apps, guest apps, an owner mobile app, and an admin/Apex dashboard.",
+  "HostPilot is a multi-property hospitality management platform for hotels, cafes & restaurants. One company signs up once and gets a suite of connected applications that share one database: staff apps, guest apps, an owner mobile app, and an admin/Apex dashboard.",
 );
 para("ሆትኮል ለሆቴሎች፣ ለካፌዎችና ለሬስቶራንቶች የተዘጋጀ የሆስፒታሊቲ አስተዳደር ፕላትፎርም ነው። አንድ ድርጅት አንድ ጊዜ ተመዝግቦ ሁሉንም መተግበሪያዎች ይጠቀማል — የሰራተኞች፣ የእንግዶች፣ የባለቤት እና የአስተዳዳሪ መተግበሪያዎች፣ ሁሉም በአንድ ዳታቤዝ ላይ ተገናኝተው ይሰራሉ።", ETH, 10, 60);
 table(["App", "Who uses it", "What it does"], [

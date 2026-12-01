@@ -1,4 +1,4 @@
-# Colab cells — HotCol Crystal AI Assist (Phase 2)
+# Colab cells — HostPilot Crystal AI Assist (Phase 2)
 # Copy each cell into Google Colab in order.
 
 # %% cell 1 — install

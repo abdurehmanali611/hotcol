@@ -10,7 +10,7 @@
 endobj
 4 0 obj
 <<
-/Length 6526
+/Length 6541
 >>
 stream
 0.5670000000000001 w
@@ -23,7 +23,7 @@ BT
 25.2999999999999972 TL
 1. g
 51.0236220472441033 773.8585039370078675 Td
-(HotCol — HR Module) Tj
+(HostPilot — HR Module) Tj
 ET
 BT
 /F1 12 Tf
@@ -120,7 +120,7 @@ BT
 10.9249999999999989 TL
 0.157 g
 62.3622047244094517 578.2679527559055259 Td
-(HotCol HR should be a hospitality workforce module: know your people, schedule them, track leave and attendance,) Tj
+(HostPilot HR should be a hospitality workforce module: know your people, schedule them, track leave and attendance,) Tj
 ET
 BT
 /F1 9.5 Tf
@@ -134,7 +134,7 @@ BT
 20.6999999999999993 TL
 0.078 0.157 0.235 rg
 51.0236220472441033 538.5829133858267141 Td
-(1. Context in HotCol today) Tj
+(1. Context in HostPilot today) Tj
 ET
 0.12 0.39 0.55 RG
 1.7007874015748032 w
@@ -146,14 +146,14 @@ BT
 11.5 TL
 0.137 g
 51.0236220472441033 487.559291338582625 Td
-(HotCol sells subscription modules for Cafe/Restaurant and Hotel \(Resort/Pension coming later\). Eight modules) Tj
+(HostPilot sells subscription modules for Cafe/Restaurant and Hotel \(Resort/Pension coming later\). Eight) Tj
 ET
 BT
 /F1 10 Tf
 11.5 TL
 0.137 g
 51.0236220472441033 473.3860629921259147 Td
-(exist in the catalog. Seven are live; HR Module is the only product module still marked coming soon.) Tj
+(modules exist in the catalog. Seven are live; HR Module is the only product module still marked coming soon.) Tj
 ET
 BT
 /F2 11 Tf
@@ -334,8 +334,8 @@ BT
 /F1 8 Tf
 9.1999999999999993 TL
 0.471 g
-207.7599999999999625 28.3464566929134207 Td
-(HotCol — HR Module Brief  ·  For review  ·  Page 1) Tj
+203.9999999999999432 28.3464566929134207 Td
+(HostPilot — HR Module Brief  ·  For review  ·  Page 1) Tj
 ET
 endstream
 endobj
@@ -349,7 +349,7 @@ endobj
 endobj
 6 0 obj
 <<
-/Length 6386
+/Length 6389
 >>
 stream
 1.7007874015748032 w
@@ -647,8 +647,8 @@ BT
 /F1 8 Tf
 9.1999999999999993 TL
 0.471 g
-207.7599999999999625 28.3464566929134207 Td
-(HotCol — HR Module Brief  ·  For review  ·  Page 2) Tj
+203.9999999999999432 28.3464566929134207 Td
+(HostPilot — HR Module Brief  ·  For review  ·  Page 2) Tj
 ET
 endstream
 endobj
@@ -662,7 +662,7 @@ endobj
 endobj
 8 0 obj
 <<
-/Length 4363
+/Length 4366
 >>
 stream
 1.7007874015748032 w
@@ -921,8 +921,8 @@ BT
 /F1 8 Tf
 9.1999999999999993 TL
 0.471 g
-207.7599999999999625 28.3464566929134207 Td
-(HotCol — HR Module Brief  ·  For review  ·  Page 3) Tj
+203.9999999999999432 28.3464566929134207 Td
+(HostPilot — HR Module Brief  ·  For review  ·  Page 3) Tj
 ET
 endstream
 endobj
@@ -936,7 +936,7 @@ endobj
 endobj
 10 0 obj
 <<
-/Length 7431
+/Length 7437
 >>
 stream
 1.7007874015748032 w
@@ -1231,7 +1231,7 @@ BT
 14.9499999999999993 TL
 0.098 0.216 0.333 rg
 51.0236220472441033 345.8270078740156919 Td
-(4.6 Cross-module bridges \(what makes it “HotCol advanced”\)) Tj
+(4.6 Cross-module bridges \(what makes it “HostPilot advanced”\)) Tj
 ET
 0.1 0.22 0.33 rg
 51.0236220472441033 338.7403937007873083 493.2327559055117376 -19.8425196850393704 re
@@ -1347,8 +1347,8 @@ BT
 /F1 8 Tf
 9.1999999999999993 TL
 0.471 g
-207.7599999999999625 28.3464566929134207 Td
-(HotCol — HR Module Brief  ·  For review  ·  Page 4) Tj
+203.9999999999999432 28.3464566929134207 Td
+(HostPilot — HR Module Brief  ·  For review  ·  Page 4) Tj
 ET
 endstream
 endobj
@@ -1362,7 +1362,7 @@ endobj
 endobj
 12 0 obj
 <<
-/Length 7762
+/Length 7765
 >>
 stream
 1.7007874015748032 w
@@ -1710,8 +1710,8 @@ BT
 /F1 8 Tf
 9.1999999999999993 TL
 0.471 g
-207.7599999999999625 28.3464566929134207 Td
-(HotCol — HR Module Brief  ·  For review  ·  Page 5) Tj
+203.9999999999999432 28.3464566929134207 Td
+(HostPilot — HR Module Brief  ·  For review  ·  Page 5) Tj
 ET
 endstream
 endobj
@@ -1885,7 +1885,7 @@ endobj
 27 0 obj
 <<
 /Producer (jsPDF 4.2.0)
-/CreationDate (D:20260805094906+03'00')
+/CreationDate (D:20261201125417+03'00')
 >>
 endobj
 28 0 obj
@@ -1899,41 +1899,41 @@ endobj
 xref
 0 29
 0000000000 65535 f 
-0000033433 00000 n 
-0000035280 00000 n 
+0000033463 00000 n 
+0000035310 00000 n 
 0000000015 00000 n 
 0000000152 00000 n 
-0000006730 00000 n 
-0000006867 00000 n 
-0000013305 00000 n 
-0000013442 00000 n 
-0000017857 00000 n 
-0000017995 00000 n 
-0000025479 00000 n 
-0000025618 00000 n 
-0000033515 00000 n 
-0000033641 00000 n 
-0000033772 00000 n 
-0000033906 00000 n 
-0000034044 00000 n 
-0000034168 00000 n 
-0000034297 00000 n 
-0000034429 00000 n 
-0000034565 00000 n 
-0000034693 00000 n 
-0000034820 00000 n 
-0000034949 00000 n 
-0000035082 00000 n 
-0000035184 00000 n 
-0000035533 00000 n 
-0000035619 00000 n 
+0000006745 00000 n 
+0000006882 00000 n 
+0000013323 00000 n 
+0000013460 00000 n 
+0000017878 00000 n 
+0000018016 00000 n 
+0000025506 00000 n 
+0000025645 00000 n 
+0000033545 00000 n 
+0000033671 00000 n 
+0000033802 00000 n 
+0000033936 00000 n 
+0000034074 00000 n 
+0000034198 00000 n 
+0000034327 00000 n 
+0000034459 00000 n 
+0000034595 00000 n 
+0000034723 00000 n 
+0000034850 00000 n 
+0000034979 00000 n 
+0000035112 00000 n 
+0000035214 00000 n 
+0000035563 00000 n 
+0000035649 00000 n 
 trailer
 <<
 /Size 29
 /Root 28 0 R
 /Info 27 0 R
-/ID [ <164B66CB32AA6A91244375B2741680FD> <164B66CB32AA6A91244375B2741680FD> ]
+/ID [ <9E6CBE2904CA5F614EBFC2624256B90D> <9E6CBE2904CA5F614EBFC2624256B90D> ]
 >>
 startxref
-35723
+35753
 %%EOF

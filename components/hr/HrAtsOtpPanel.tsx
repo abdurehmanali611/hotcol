@@ -166,7 +166,7 @@ export function HrAtsOtpPanel() {
     <HrPanelShell>
       <HrSectionCard
         title="ATS access codes"
-        description="Issue, reset, or delete HotCol ATS Admin unlock codes. You can see the plaintext until that role unlocks ATS Admin once — then the preview clears (same as employee portal OTP). Staff must change the code on first unlock when required."
+        description="Issue, reset, or delete HostPilot ATS Admin unlock codes. You can see the plaintext until that role unlocks ATS Admin once — then the preview clears (same as employee portal OTP). Staff must change the code on first unlock when required."
         icon={<Briefcase className="h-5 w-5" />}
         accent="bg-linear-to-r from-sky-500 via-indigo-500 to-violet-500/80"
         actions={
@@ -388,7 +388,7 @@ export function HrAtsOtpPanel() {
                     <HrConfirmAction
                       destructive
                       title={`Delete ${role} ATS code?`}
-                      description="That role can no longer unlock HotCol ATS Admin until you issue a new code."
+                      description="That role can no longer unlock HostPilot ATS Admin until you issue a new code."
                       confirmLabel="Delete code"
                       trigger={
                         <Button

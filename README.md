@@ -1,4 +1,4 @@
-# Hotcol User (tenant app)
+# HostPilot User (tenant app)
 
 Next.js frontend with a GraphQL API in `BackEnd/`. Database schema and migrations live in `BackEnd/prisma/`.
 

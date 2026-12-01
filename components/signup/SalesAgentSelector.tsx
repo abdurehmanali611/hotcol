@@ -45,7 +45,7 @@ export function SalesAgentSelector({
         />
       </SelectTrigger>
       <SelectContent>
-        <SelectItem value={NONE}>No sales agent (I found HotCol myself)</SelectItem>
+        <SelectItem value={NONE}>No sales agent (I found HostPilot myself)</SelectItem>
         {agents.map((agent) => (
           <SelectItem key={agent.id} value={String(agent.id)}>
             {agent.displayName}

@@ -40,7 +40,7 @@ function cafePrintPropertyName(hotelName?: string): string {
     if (display) return display;
   }
   const raw = String(hotelName || "").trim();
-  if (!raw || /^TIN_/i.test(raw)) return "HotCol";
+  if (!raw || /^TIN_/i.test(raw)) return "HostPilot";
   return raw;
 }
 
@@ -103,7 +103,7 @@ export async function fetchPosAgentPrinters(): Promise<string[]> {
 
 export async function printPosAgentTestTicket(): Promise<void> {
   await printCafeOrderTicket({
-    hotelName: "HotCol",
+    hotelName: "HostPilot",
     tableNo: 0,
     tableLabel: "Test",
     waiterName: "Setup",

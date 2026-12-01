@@ -987,7 +987,7 @@ function buildPdf(clusters, meta, recommendedAdditions) {
     doc.setFontSize(7);
     doc.setTextColor(110);
     doc.text(
-      `HotCol — Crystal naming approval (READ-ONLY draft)  ·  ${meta.generatedAt}  ·  Page ${page}`,
+      `HostPilot — Crystal naming approval (READ-ONLY draft)  ·  ${meta.generatedAt}  ·  Page ${page}`,
       pageW / 2,
       pageH - 6,
       { align: "center" },

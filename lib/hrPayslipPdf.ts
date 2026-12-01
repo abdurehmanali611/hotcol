@@ -235,7 +235,7 @@ export async function downloadPayslipPdf(
     });
   }
 
-  // HotCol chip (top-right under meta)
+  // HostPilot chip (top-right under meta)
   if (hotcolLogoData) {
     try {
       doc.addImage(
@@ -383,7 +383,7 @@ export async function downloadPayslipPdf(
   doc.text(`Net pay: ${money(slip.netPayETB)}`, margin + 4, y + 22);
   y += 32;
 
-  // —— Apex / HotCol footer (store-receipt style) ——
+  // —— Apex / HostPilot footer (store-receipt style) ——
   const footerH = 28;
   const footerY = Math.max(y + 4, pageH - margin - footerH);
 

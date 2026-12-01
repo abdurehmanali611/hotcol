@@ -863,7 +863,7 @@ function ManagerContent() {
       "hr-otp-reset":
         "Approve or reject portal OTP reset requests. Approved codes stay Manager-only until first login.",
       "hr-ats-otp":
-        "Create or rotate ATS Admin unlock codes for HR and Manager. Staff use these codes in HotCol ATS — actions are tracked by role.",
+        "Create or rotate ATS Admin unlock codes for HR and Manager. Staff use these codes in HostPilot ATS — actions are tracked by role.",
       "hr-chat-control":
         "Block employee chat paths and audit message history (read-only). Live messaging stays on the header chat icon.",
       "hr-workflows":
@@ -901,9 +901,9 @@ function ManagerContent() {
       "lodging-voids":
         "Register cleaners and maintainers, allow Reception CM portal access, and void folio charges (Manager only).",
       "lodging-guest-complaints":
-        "Review and resolve guest complaints submitted from HotCol Room.",
+        "Review and resolve guest complaints submitted from HostPilot Room.",
       "lodging-guest-ratings":
-        "Read guest ratings submitted from HotCol Room.",
+        "Read guest ratings submitted from HostPilot Room.",
       "lodging-night-audit":
         "Close a from–to business day window and review the room report for that period.",
       "lodging-laundry-add":

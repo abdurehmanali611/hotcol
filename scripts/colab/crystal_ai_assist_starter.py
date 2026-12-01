@@ -1,5 +1,5 @@
 """
-HotCol Crystal AI Assist — Phase 2 Colab / local starter
+HostPilot Crystal AI Assist — Phase 2 Colab / local starter
 =======================================================
 
 Paste into Google Colab or run locally:
@@ -11,7 +11,7 @@ Then set in hotcol-user `.env.local`:
 
   CRYSTAL_AI_ASSIST_URL=https://<ngrok-host>/assist
 
-CONTRACT (must match HotCol):
+CONTRACT (must match HostPilot):
   POST /assist
   body: { query, candidates:[{id,amharic,romanized,english,crystalLabel}], source? }
   resp: { action: "pick"|"none", crystalId?, confidence?, reason? }
@@ -19,7 +19,7 @@ CONTRACT (must match HotCol):
 Rules:
   - Only pick an id from candidates
   - Prefer "none" when unsure
-  - HotCol never auto-saves; it only boosts the suggestion
+  - HostPilot never auto-saves; it only boosts the suggestion
 """
 
 from __future__ import annotations
@@ -140,7 +140,7 @@ class AssistResponse(BaseModel):
     reason: str | None = None
 
 
-app = FastAPI(title="HotCol Crystal AI Assist", version="0.1.0")
+app = FastAPI(title="HostPilot Crystal AI Assist", version="0.1.0")
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],

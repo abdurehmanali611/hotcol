@@ -1,17 +1,17 @@
 # Crystal AI Assist — Phase 2 (your Colab work)
 
-HotCol Phase 1 already does fuzzy search + Apex pending proposals.
+HostPilot Phase 1 already does fuzzy search + Apex pending proposals.
 **Phase 2** adds an optional AI helper that runs **only when fuzzy match is weak**.
 
-You build/train/serve the model in **Google Colab**. HotCol only calls your HTTP endpoint.
+You build/train/serve the model in **Google Colab**. HostPilot only calls your HTTP endpoint.
 
 ---
 
-## When HotCol calls your model
+## When HostPilot calls your model
 
 1. User types in the crystal name selector.
 2. Fuzzy search ranks catalog rows.
-3. If the **best fuzzy score is weak** (`>= 50`, i.e. mostly subsequence / uncertain), HotCol POSTs to:
+3. If the **best fuzzy score is weak** (`>= 50`, i.e. mostly subsequence / uncertain), HostPilot POSTs to:
 
    `POST /api/crystal-ai-assist` (Next.js proxy)
 
@@ -19,7 +19,7 @@ You build/train/serve the model in **Google Colab**. HotCol only calls your HTTP
 
    `CRYSTAL_AI_ASSIST_URL` (your Colab ngrok / Cloud Run URL)
 
-5. If you return `pick`, HotCol **boosts that row to the top** and marks it **AI** — the user still presses **Enter** or clicks. **Never silent overwrite.**
+5. If you return `pick`, HostPilot **boosts that row to the top** and marks it **AI** — the user still presses **Enter** or clicks. **Never silent overwrite.**
 6. If you return `none` (or assist is offline), Phase 1 behavior continues (Enter with no match → Apex proposal).
 
 If `CRYSTAL_AI_ASSIST_URL` is unset → assist is off (503) → fuzzy only.
@@ -74,7 +74,7 @@ or
 |--------|--------|
 | `action` | `"pick"` \| `"none"` only |
 | `crystalId` | Required when `pick`; must be one of `candidates[].id` |
-| `confidence` | Optional `0..1`. HotCol ignores picks below **0.45** |
+| `confidence` | Optional `0..1`. HostPilot ignores picks below **0.45** |
 | `reason` | Optional string (debug / audit) |
 
 ---
@@ -110,7 +110,7 @@ Later you can swap the stub scorer for Sentence-Transformers, a fine-tuned class
 
 ---
 
-## Files in HotCol (already wired)
+## Files in HostPilot (already wired)
 
 | File | Role |
 |------|------|

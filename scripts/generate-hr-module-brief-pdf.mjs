@@ -24,7 +24,7 @@ function footer() {
   doc.setFontSize(8);
   doc.setTextColor(120);
   doc.text(
-    `HotCol — HR Module Brief  ·  For review  ·  Page ${page}`,
+    `HostPilot — HR Module Brief  ·  For review  ·  Page ${page}`,
     pageW / 2,
     pageH - 10,
     { align: "center" },
@@ -187,7 +187,7 @@ doc.rect(0, 0, pageW, 52, "F");
 doc.setTextColor(255);
 doc.setFont("helvetica", "bold");
 doc.setFontSize(22);
-doc.text("HotCol — HR Module", margin, 24);
+doc.text("HostPilot — HR Module", margin, 24);
 doc.setFontSize(12);
 doc.setFont("helvetica", "normal");
 doc.text("Product brief for review & revision", margin, 34);
@@ -204,12 +204,12 @@ y += 4;
 
 callout(
   "One-sentence pitch",
-  "HotCol HR should be a hospitality workforce module: know your people, schedule them, track leave and attendance, and optionally run payroll — sitting beside Credentials (logins), not replacing them.",
+  "HostPilot HR should be a hospitality workforce module: know your people, schedule them, track leave and attendance, and optionally run payroll — sitting beside Credentials (logins), not replacing them.",
 );
 
-title("1. Context in HotCol today");
+title("1. Context in HostPilot today");
 para(
-  "HotCol sells subscription modules for Cafe/Restaurant and Hotel (Resort/Pension coming later). Eight modules exist in the catalog. Seven are live; HR Module is the only product module still marked coming soon.",
+  "HostPilot sells subscription modules for Cafe/Restaurant and Hotel (Resort/Pension coming later). Eight modules exist in the catalog. Seven are live; HR Module is the only product module still marked coming soon.",
 );
 
 h3("Modules already live (for orientation)");
@@ -323,7 +323,7 @@ h2("4.5 Light performance & optional recruiting");
 bullet("Probation reviews, simple role scorecards, warnings/incidents");
 bullet("Optional recruiting pipeline for high-turnover hotel roles (HK, F&B)");
 
-h2("4.6 Cross-module bridges (what makes it “HotCol advanced”)");
+h2("4.6 Cross-module bridges (what makes it “HostPilot advanced”)");
 table(
   ["Existing gap", "Advanced HR closes it"],
   [
