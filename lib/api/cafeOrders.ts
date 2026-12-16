@@ -119,6 +119,7 @@ export async function fetchOrders(options?: { fresh?: boolean }): Promise<Order[
           status
           payment
           withBank
+          telebirr
           credit
           credittorName
           creditAmount
@@ -481,6 +482,7 @@ export async function updateOrderPayment(
     silent?: boolean;
     bankTransferAmount?: number | null;
     bankTipCashDeduction?: number | null;
+    telebirr?: boolean;
   },
 ) {
   try {
@@ -489,6 +491,7 @@ export async function updateOrderPayment(
         $id: Int!
         $payment: String
         $withBank: Boolean
+        $telebirr: Boolean
         $bankTransferAmount: Float
         $bankTipCashDeduction: Float
       ) {
@@ -496,6 +499,7 @@ export async function updateOrderPayment(
           id: $id
           payment: $payment
           withBank: $withBank
+          telebirr: $telebirr
           bankTransferAmount: $bankTransferAmount
           bankTipCashDeduction: $bankTipCashDeduction
         ) {
@@ -507,6 +511,7 @@ export async function updateOrderPayment(
           orderAmount
           price
           withBank
+          telebirr
           bankTransferAmount
           bankTipCashDeduction
         }
@@ -514,6 +519,7 @@ export async function updateOrderPayment(
     `;
 
     const variables: Record<string, unknown> = { id, payment, withBank };
+    if (withBank) variables.telebirr = options?.telebirr === true;
     if (options?.bankTransferAmount !== undefined) {
       variables.bankTransferAmount = options.bankTransferAmount;
     }
@@ -672,8 +678,13 @@ export function isBankPayment(order: Order): boolean {
   return order.withBank === true;
 }
 
+export function isTelebirrPayment(order: Order): boolean {
+  return order.withBank === true && order.telebirr === true;
+}
+
 export function getPaymentMethod(order: Order): string {
   if (order.credit === true && order.withBank === null) return "Credit";
+  if (isTelebirrPayment(order)) return "Telebirr";
   if (order.withBank === true) return "Bank";
   if (order.withBank === false) return "Cash";
   return "Unknown";

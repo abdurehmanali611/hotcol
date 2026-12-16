@@ -7,11 +7,18 @@ import {
 export type OrderPaymentChannel = {
   order: Order;
   withBank: boolean;
+  telebirr?: boolean;
   bankTransferAmount?: number;
   bankTipCashDeduction?: number;
 };
 
-export type PrimaryAmountChannel = "cash" | "bank";
+export type PrimaryAmountChannel = "cash" | "bank" | "telebirr";
+
+export const PAY_METHOD_LABEL: Record<PrimaryAmountChannel, string> = {
+  cash: "Cash",
+  bank: "Bank",
+  telebirr: "Telebirr",
+};
 
 export type AmountTablePaymentPlan = {
   cashChannels: OrderPaymentChannel[];
@@ -301,6 +308,33 @@ function buildBankFirstAmountPlan(
     "bank",
   );
 
+  // No whole line fits inside the bank amount: the smallest line carries it, and
+  // the rest of that line is paid in cash (recorded as a negative tip deduction).
+  if (bankOrders.length === 0 && requestedBank > 0.001 && completedOrders.length > 0) {
+    const carrier = [...completedOrders].sort(
+      (a, b) => cafeOrderLineTotalETB(a) - cafeOrderLineTotalETB(b),
+    )[0];
+    const others = completedOrders.filter((order) => order.id !== carrier.id);
+    const otherTotal = roundMoney(
+      others.reduce((sum, order) => sum + cafeOrderLineTotalETB(order), 0),
+    );
+    return {
+      cashChannels: others.map((order) => ({
+        order,
+        withBank: false as const,
+      })),
+      bankChannels: buildSingleOrderMixedPlan(
+        carrier,
+        roundMoney(cafeOrderLineTotalETB(carrier) - requestedBank),
+        requestedBank,
+      ).bankChannels,
+      requestedCash,
+      requestedBank,
+      cashLineTotal: otherTotal,
+      bankLineTotal: roundMoney(cafeOrderLineTotalETB(carrier)),
+    };
+  }
+
   const cashLineTotal = cashOrders.reduce(
     (sum, order) => sum + cafeOrderLineTotalETB(order),
     0,
@@ -335,6 +369,15 @@ export function buildAmountTablePaymentPlan(
   enteredAmount: number,
   primaryChannel: PrimaryAmountChannel,
 ): AmountTablePaymentPlan {
+  // Telebirr settles exactly like a bank transfer; only the recorded method differs.
+  if (primaryChannel === "telebirr") {
+    const plan = buildAmountTablePaymentPlan(completedOrders, enteredAmount, "bank");
+    return {
+      ...plan,
+      bankChannels: plan.bankChannels.map((c) => ({ ...c, telebirr: true })),
+    };
+  }
+
   if (completedOrders.length === 1) {
     const total = cafeOrderLineTotalETB(completedOrders[0]);
     const requestedPrimary = roundMoney(

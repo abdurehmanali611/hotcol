@@ -1932,9 +1932,20 @@ export function ReceptionDashboard() {
                         : payment.bankETB > 0 &&
                           (payment.cashETB <= 0 ||
                             payment.bankETB >= payment.cashETB);
-                    await updateOrderPayment(order.id, "Paid", useBank, {
-                      silent: true,
-                    });
+                    // Telebirr is recorded as non-cash, flagged separately from bank.
+                    const telebirrETB = payment.telebirrETB ?? 0;
+                    const useTelebirr =
+                      payment.mode === "order" && lineMatch
+                        ? payment.lineChannels[lineMatch.id] === "telebirr"
+                        : telebirrETB > 0 &&
+                          telebirrETB >= payment.cashETB &&
+                          telebirrETB >= payment.bankETB;
+                    await updateOrderPayment(
+                      order.id,
+                      "Paid",
+                      useBank || useTelebirr,
+                      { silent: true, telebirr: useTelebirr },
+                    );
                   }
                 } catch (e) {
                   console.warn(

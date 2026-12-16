@@ -51,6 +51,7 @@ import {
 import {
   ArrowLeftRight,
   Banknote,
+  Smartphone,
   Building2,
   ChevronDown,
   Clock,
@@ -66,6 +67,7 @@ import {
 } from "@/lib/cafeBankPayment";
 import {
   buildAmountTablePaymentPlan,
+  PAY_METHOD_LABEL,
   type PrimaryAmountChannel,
 } from "@/lib/cafeAmountPayment";
 import { CafePaymentAmountSplitDialog } from "@/components/cafe/CafePaymentAmountSplitDialog";
@@ -79,8 +81,8 @@ type Props = {
   pageSize?: number;
 };
 
-type PendingChange = "cash" | "bank" | null;
-type PaymentTypeFilter = "all" | "cash" | "bank";
+type PendingChange = PrimaryAmountChannel | null;
+type PaymentTypeFilter = "all" | PrimaryAmountChannel;
 type TableFilter = "all" | number;
 
 const FILTER_OPTIONS = [
@@ -104,6 +106,13 @@ const FILTER_OPTIONS = [
     icon: Building2,
     active:
       "bg-sky-50 text-sky-900 shadow-sm ring-1 ring-sky-200/80 dark:bg-sky-950/40 dark:text-sky-100 dark:ring-sky-900/60",
+  },
+  {
+    value: "telebirr" as const,
+    label: "Telebirr",
+    icon: Smartphone,
+    active:
+      "bg-violet-50 text-violet-900 shadow-sm ring-1 ring-violet-200/80 dark:bg-violet-950/40 dark:text-violet-100 dark:ring-violet-900/60",
   },
 ] as const;
 
@@ -145,8 +154,7 @@ function orderMatchesPaymentFilter(
   filter: PaymentTypeFilter,
 ): boolean {
   if (filter === "all") return true;
-  if (filter === "cash") return isCashPayment(order);
-  return isBankPayment(order);
+  return getPaymentMethod(order) === PAY_METHOD_LABEL[filter];
 }
 
 function filterBatchByPaymentType(
@@ -196,7 +204,9 @@ function PaymentMethodBadge({ order }: { order: Order }) {
           "border-emerald-200/80 bg-emerald-50/90 text-emerald-800 dark:border-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-200",
       )}
     >
-      {isBank ? (
+      {method === "Telebirr" ? (
+        <Smartphone className="h-3 w-3" />
+      ) : isBank ? (
         <Building2 className="h-3 w-3" />
       ) : (
         <Banknote className="h-3 w-3" />
@@ -567,7 +577,11 @@ export function CafeCashierPaymentTypePanel({
     () => ({
       all: paidOrders.length,
       cash: paidOrders.filter((order) => isCashPayment(order)).length,
-      bank: paidOrders.filter((order) => isBankPayment(order)).length,
+      bank: paidOrders.filter((order) => getPaymentMethod(order) === "Bank")
+        .length,
+      telebirr: paidOrders.filter(
+        (order) => getPaymentMethod(order) === "Telebirr",
+      ).length,
     }),
     [paidOrders],
   );
@@ -662,14 +676,17 @@ export function CafeCashierPaymentTypePanel({
   const canSplitByAmount = selectedOrdersForSplit.length > 0;
 
   const canSetCash = selectedOrders.some((order) => !isCashPayment(order));
-  const canSetBank = selectedOrders.some((order) => !isBankPayment(order));
+  const canSetBank = selectedOrders.some(
+    (order) => getPaymentMethod(order) !== "Bank",
+  );
+  const canSetTelebirr = selectedOrders.some(
+    (order) => getPaymentMethod(order) !== "Telebirr",
+  );
 
   const ordersPendingTypeChange = useMemo(() => {
     if (!pendingChange) return [];
-    return selectedOrders.filter((order) =>
-      pendingChange === "bank"
-        ? !isBankPayment(order)
-        : !isCashPayment(order),
+    return selectedOrders.filter(
+      (order) => getPaymentMethod(order) !== PAY_METHOD_LABEL[pendingChange],
     );
   }, [pendingChange, selectedOrders]);
 
@@ -692,9 +709,9 @@ export function CafeCashierPaymentTypePanel({
     return Math.max(0, parsedBankTransferAmount - pendingOrderTotalETB);
   }, [parsedBankTransferAmount, pendingOrderTotalETB]);
 
-  const openPendingChange = (target: "cash" | "bank") => {
-    const toUpdate = selectedOrders.filter((order) =>
-      target === "bank" ? !isBankPayment(order) : !isCashPayment(order),
+  const openPendingChange = (target: PrimaryAmountChannel) => {
+    const toUpdate = selectedOrders.filter(
+      (order) => getPaymentMethod(order) !== PAY_METHOD_LABEL[target],
     );
     if (!toUpdate.length) {
       toast.message("Selected orders already use that payment type.");
@@ -708,8 +725,8 @@ export function CafeCashierPaymentTypePanel({
     setPendingChange(target);
   };
 
-  const applyPaymentType = async (target: "cash" | "bank") => {
-    const withBank = target === "bank";
+  const applyPaymentType = async (target: PrimaryAmountChannel) => {
+    const withBank = target !== "cash";
     const toUpdate = ordersPendingTypeChange;
     if (!toUpdate.length) {
       toast.message("Selected orders already use that payment type.");
@@ -746,6 +763,7 @@ export function CafeCashierPaymentTypePanel({
         );
         await updateOrderPayment(order.id, "Paid", withBank, {
           silent: true,
+          telebirr: target === "telebirr",
           bankTransferAmount: withBank
             ? (distribution?.bankTransferAmount ?? pendingOrderTotalETB)
             : null,
@@ -762,7 +780,7 @@ export function CafeCashierPaymentTypePanel({
           ? ` ${formatAmountETB(pendingTipCashDeduction)} ETB tip deducted from cash sales.`
           : "";
       toast.success(
-        `Updated ${updated} order${updated === 1 ? "" : "s"} to ${target === "bank" ? "bank" : "cash"}.${tipNote}`,
+        `Updated ${updated} order${updated === 1 ? "" : "s"} to ${PAY_METHOD_LABEL[target]}.${tipNote}`,
       );
     } catch (error: unknown) {
       const message =
@@ -818,6 +836,7 @@ export function CafeCashierPaymentTypePanel({
         const payWithBank = channel.withBank === true;
         await updateOrderPayment(channel.order.id, "Paid", payWithBank, {
           silent: true,
+          telebirr: channel.telebirr === true,
           bankTransferAmount:
             payWithBank && channel.bankTransferAmount != null
               ? channel.bankTransferAmount
@@ -831,7 +850,7 @@ export function CafeCashierPaymentTypePanel({
       await onRefresh();
       setSelectedIds(new Set());
       toast.success(
-        `Updated ${splitOrders.length} order${splitOrders.length === 1 ? "" : "s"} — cash ${plan.requestedCash.toFixed(2)} ETB, bank ${plan.requestedBank.toFixed(2)} ETB`,
+        `Updated ${splitOrders.length} order${splitOrders.length === 1 ? "" : "s"} — cash ${plan.requestedCash.toFixed(2)} ETB, ${splitPrimaryChannel === "telebirr" ? "Telebirr" : "bank"} ${plan.requestedBank.toFixed(2)} ETB`,
       );
       setAmountSplitOpen(false);
       setSplitAmountInput("");
@@ -876,7 +895,7 @@ export function CafeCashierPaymentTypePanel({
               </CardTitle>
               <p className="max-w-2xl text-sm leading-relaxed text-muted-foreground">
                 Review today&apos;s paid orders, filter by channel, and correct
-                cash or bank entries — per line, all to one channel, or split
+                cash, bank or Telebirr entries — per line, all to one channel, or split
                 selected lines by amount (cash + bank).
               </p>
             </div>
@@ -958,6 +977,19 @@ export function CafeCashierPaymentTypePanel({
                   <Building2 className="h-4 w-4" />
                   Change to bank
                 </Button>
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="sm"
+                  disabled={
+                    !canSetTelebirr || saving || selectedOrders.length === 0
+                  }
+                  onClick={() => openPendingChange("telebirr")}
+                  className="gap-1.5 border-violet-200/80 bg-violet-50/50 text-violet-900 hover:bg-violet-50 dark:border-violet-900 dark:bg-violet-950/30 dark:text-violet-100 dark:hover:bg-violet-950/50"
+                >
+                  <Smartphone className="h-4 w-4" />
+                  Change to Telebirr
+                </Button>
               </div>
             </div>
 
@@ -1026,11 +1058,13 @@ export function CafeCashierPaymentTypePanel({
               <p className="font-semibold">No paid orders to correct</p>
               <p className="mx-auto mt-1.5 max-w-sm text-sm text-muted-foreground">
                 {paidOrders.length === 0
-                  ? "Paid cash and bank orders from today will appear here."
+                  ? "Paid cash, bank and Telebirr orders from today will appear here."
                   : paymentFilter === "cash"
                     ? "No cash-paid orders match your filters."
                     : paymentFilter === "bank"
                       ? "No bank-paid orders match your filters."
+                      : paymentFilter === "telebirr"
+                        ? "No Telebirr-paid orders match your filters."
                       : tableFilter !== "all"
                         ? "No paid orders for this table match your filters."
                         : search.trim()
@@ -1129,7 +1163,7 @@ export function CafeCashierPaymentTypePanel({
         <AlertDialogContent>
           <AlertDialogHeader>
             <AlertDialogTitle>
-              Change to {pendingChange === "bank" ? "bank" : "cash"}?
+              Change to {pendingChange ? PAY_METHOD_LABEL[pendingChange] : ""}?
             </AlertDialogTitle>
             <AlertDialogDescription asChild>
               <div className="space-y-3 text-sm text-muted-foreground">
@@ -1139,7 +1173,7 @@ export function CafeCashierPaymentTypePanel({
                   {ordersPendingTypeChange.length === 1 ? "" : "s"}. Credit
                   payments are not changed here.
                 </p>
-                {pendingChange === "bank" ? (
+                {pendingChange !== null && pendingChange !== "cash" ? (
                   <div className="space-y-3 rounded-lg border border-border/60 bg-muted/30 p-3 text-foreground">
                     <div className="flex items-center justify-between gap-3 text-sm">
                       <span>Order total</span>
@@ -1152,7 +1186,7 @@ export function CafeCashierPaymentTypePanel({
                         htmlFor="bank-transfer-amount"
                         className="text-sm font-medium"
                       >
-                        Total bank transfer received
+                        Total amount transferred
                       </label>
                       <Input
                         id="bank-transfer-amount"
@@ -1192,7 +1226,7 @@ export function CafeCashierPaymentTypePanel({
               disabled={
                 saving ||
                 pendingChange === null ||
-                (pendingChange === "bank" &&
+                (pendingChange !== "cash" &&
                   (!Number.isFinite(parsedBankTransferAmount) ||
                     parsedBankTransferAmount < pendingOrderTotalETB))
               }

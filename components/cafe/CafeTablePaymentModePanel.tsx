@@ -21,6 +21,7 @@ import {
   Clock,
   Loader2,
   Receipt,
+  Smartphone,
   Wallet,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -58,6 +59,13 @@ const PRIMARY_OPTIONS = [
     value: "bank" as const,
     label: "Bank",
     icon: Building2,
+    active:
+      "bg-sky-50 text-sky-900 shadow-sm ring-1 ring-sky-200/80 dark:bg-sky-950/40 dark:text-sky-100 dark:ring-sky-900/60",
+  },
+  {
+    value: "telebirr" as const,
+    label: "Telebirr",
+    icon: Smartphone,
     active:
       "bg-sky-50 text-sky-900 shadow-sm ring-1 ring-sky-200/80 dark:bg-sky-950/40 dark:text-sky-100 dark:ring-sky-900/60",
   },
@@ -159,7 +167,13 @@ export function CafeTablePaymentModePanel({
       : allocatedSplit.bankChannels.length > 0 ||
         allocatedSplit.cashChannels.length > 0);
 
-  const primaryLabel = primaryChannel === "cash" ? "Cash received" : "Bank transfer";
+  const electronicName = primaryChannel === "telebirr" ? "Telebirr" : "bank";
+  const primaryLabel =
+    primaryChannel === "cash"
+      ? "Cash received"
+      : primaryChannel === "telebirr"
+        ? "Telebirr received"
+        : "Bank transfer";
   const remainderLabel =
     remainderChannel === "cash" ? "Cash (auto)" : "Bank (auto)";
 
@@ -292,6 +306,8 @@ export function CafeTablePaymentModePanel({
                   <div className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
                     {primaryChannel === "cash" ? (
                       <Banknote className="h-3.5 w-3.5" />
+                    ) : primaryChannel === "telebirr" ? (
+                      <Smartphone className="h-3.5 w-3.5" />
                     ) : (
                       <Building2 className="h-3.5 w-3.5" />
                     )}
@@ -341,7 +357,7 @@ export function CafeTablePaymentModePanel({
                   </span>
                   {" + "}
                   <span className="font-medium text-foreground">
-                    {formatETB(displayBank)} bank
+                    {formatETB(displayBank)} {electronicName}
                   </span>
                   {allocatedSplit &&
                   completedOrders.length === 1 &&
@@ -349,7 +365,7 @@ export function CafeTablePaymentModePanel({
                   allocatedSplit.requestedBank > 0.001 ? (
                     <span className="block text-xs">
                       One line split — {formatETB(allocatedSplit.requestedCash)}{" "}
-                      cash + {formatETB(allocatedSplit.requestedBank)} bank on
+                      cash + {formatETB(allocatedSplit.requestedBank)} {electronicName} on
                       this item
                     </span>
                   ) : allocatedSplit &&
@@ -360,16 +376,16 @@ export function CafeTablePaymentModePanel({
                       {allocatedSplit.cashChannels.length} cash item
                       {allocatedSplit.cashChannels.length === 1 ? "" : "s"} (
                       {formatETB(allocatedSplit.cashLineTotal)}) ·{" "}
-                      {allocatedSplit.bankChannels.length} bank item
+                      {allocatedSplit.bankChannels.length} {electronicName} item
                       {allocatedSplit.bankChannels.length === 1 ? "" : "s"} at
                       line totals ({formatETB(allocatedSplit.bankLineTotal)})
                     </span>
                   ) : allocatedSplit &&
-                    primaryChannel === "bank" &&
+                    primaryChannel !== "cash" &&
                     allocatedSplit.cashLineTotal + allocatedSplit.bankLineTotal >
                       0 ? (
                     <span className="block text-xs">
-                      {allocatedSplit.bankChannels.length} bank item
+                      {allocatedSplit.bankChannels.length} {electronicName} item
                       {allocatedSplit.bankChannels.length === 1 ? "" : "s"} (
                       {formatETB(allocatedSplit.requestedBank)} transfer) ·{" "}
                       {allocatedSplit.cashChannels.length} cash item

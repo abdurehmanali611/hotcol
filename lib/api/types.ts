@@ -55,6 +55,7 @@ export interface Order {
   status: string | null;
   payment: string;
   withBank?: boolean | null;
+  telebirr?: boolean | null;
   credit?: boolean | null;
   credittorName?: string | null;
   creditAmount?: number | null;
@@ -254,6 +255,11 @@ export interface ReportData {
     percentage: number;
   };
   bankPayments: {
+    count: number;
+    amount: number;
+    percentage: number;
+  };
+  telebirrPayments: {
     count: number;
     amount: number;
     percentage: number;

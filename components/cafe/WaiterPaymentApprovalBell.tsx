@@ -142,7 +142,14 @@ export function WaiterPaymentApprovalBell({ onResolved }: Props) {
                             /bank|transfer|withbank/i.test(
                               String(row.paymentMethod || ""),
                             );
-                          const primaryLabel = isBank ? "Bank" : "Cash";
+                          const isTelebirr = /^telebirr$/i.test(
+                            String(row.paymentMethod || "").trim(),
+                          );
+                          const primaryLabel = isTelebirr
+                            ? "Telebirr"
+                            : isBank
+                              ? "Bank"
+                              : "Cash";
                           const fullyPaid = row.fullyPaid !== false;
                           const remainder = Number(row.remainderAmount) || 0;
                           const other =

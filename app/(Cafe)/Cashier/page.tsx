@@ -241,6 +241,7 @@ function CashierContent() {
     options?: {
       bankTransferAmount?: number;
       bankTipCashDeduction?: number;
+      telebirr?: boolean;
       silent?: boolean;
     },
   ) => {
@@ -249,9 +250,11 @@ function CashierContent() {
         silent?: boolean;
         bankTransferAmount?: number | null;
         bankTipCashDeduction?: number | null;
+        telebirr?: boolean;
       } = { silent: options?.silent ?? false };
 
       if (bank) {
+        paymentOptions.telebirr = options?.telebirr === true;
         if (options?.bankTransferAmount != null) {
           paymentOptions.bankTransferAmount = options.bankTransferAmount;
         }
@@ -267,10 +270,10 @@ function CashierContent() {
       if (!options?.silent) {
         await loadData({ refresh: true });
         toast.success(
-          `Payment processed successfully via ${bank ? "Bank" : "Cash"}`,
+          `Payment processed successfully via ${bank ? (options?.telebirr ? "Telebirr" : "Bank") : "Cash"}`,
         );
       }
-      return { ...updated, id, order, sales, bank, withBank: bank };
+      return { ...updated, id, order, sales, bank, withBank: bank, telebirr: bank && options?.telebirr === true };
     } catch (error) {
       if (!options?.silent) {
         toast.error("Failed to process payment");

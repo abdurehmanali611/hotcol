@@ -18,7 +18,7 @@ import {
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
 import { Input } from "@/components/ui/input";
-import { Banknote, Building2, Loader2 } from "lucide-react";
+import { Banknote, Building2, Loader2, Smartphone } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const PRIMARY_OPTIONS = [
@@ -33,6 +33,13 @@ const PRIMARY_OPTIONS = [
     value: "bank" as const,
     label: "Bank",
     icon: Building2,
+    active:
+      "bg-sky-50 text-sky-900 shadow-sm ring-1 ring-sky-200/80 dark:bg-sky-950/40 dark:text-sky-100 dark:ring-sky-900/60",
+  },
+  {
+    value: "telebirr" as const,
+    label: "Telebirr",
+    icon: Smartphone,
     active:
       "bg-sky-50 text-sky-900 shadow-sm ring-1 ring-sky-200/80 dark:bg-sky-950/40 dark:text-sky-100 dark:ring-sky-900/60",
   },
@@ -106,8 +113,13 @@ export function CafePaymentAmountSplitDialog({
     plan != null &&
     plan.cashChannels.length + plan.bankChannels.length > 0;
 
+  const electronicName = primaryChannel === "telebirr" ? "Telebirr" : "bank";
   const primaryLabel =
-    primaryChannel === "cash" ? "Cash received" : "Bank transfer";
+    primaryChannel === "cash"
+      ? "Cash received"
+      : primaryChannel === "telebirr"
+        ? "Telebirr received"
+        : "Bank transfer";
   const remainderLabel =
     remainderChannel === "cash" ? "Cash (auto)" : "Bank (auto)";
 
@@ -201,12 +213,12 @@ export function CafePaymentAmountSplitDialog({
                   </span>
                   {" + "}
                   <span className="font-medium">
-                    {formatETB(plan.requestedBank)} bank
+                    {formatETB(plan.requestedBank)} {electronicName}
                   </span>
                   <span className="mt-1 block text-xs text-muted-foreground">
                     {plan.cashChannels.length} cash item
                     {plan.cashChannels.length === 1 ? "" : "s"} ·{" "}
-                    {plan.bankChannels.length} bank item
+                    {plan.bankChannels.length} {electronicName} item
                     {plan.bankChannels.length === 1 ? "" : "s"} assigned
                   </span>
                 </p>

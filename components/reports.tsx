@@ -17,6 +17,7 @@ import {
   BarChart3,
   PieChart as PieChartIcon,
   CreditCard,
+  Smartphone,
   Utensils,
   Coffee,
   Package,
@@ -70,6 +71,7 @@ import { Cashout, fetchCashout, fetchTables, type Order, type Table } from "@/li
 import type { CafeReportType, Item } from "@/lib/api/types";
 import {
   isBankPayment,
+  isTelebirrPayment,
   isCreditPayment,
 } from "@/lib/api/cafeOrders";
 import {
@@ -147,7 +149,7 @@ const COLORS = [
 ];
 
 type CategoryQty = { name: string; quantity: number };
-type PaymentAccent = "cash" | "bank" | "credit";
+type PaymentAccent = "cash" | "bank" | "telebirr" | "credit";
 
 const PAYMENT_ACCENT: Record<
   PaymentAccent,
@@ -170,6 +172,12 @@ const PAYMENT_ACCENT: Record<
     iconWrap: "bg-muted/50 text-muted-foreground",
     bar: "bg-emerald-500/35",
   },
+  telebirr: {
+    panel: "border-sky-500/10 bg-sky-500/[0.03]",
+    pill: "bg-muted/40 text-muted-foreground",
+    iconWrap: "bg-muted/50 text-muted-foreground",
+    bar: "bg-sky-500/35",
+  },
   credit: {
     panel: "border-purple-500/10 bg-purple-500/[0.03]",
     pill: "bg-muted/40 text-muted-foreground",
@@ -186,8 +194,9 @@ function categoryIcon(name: string) {
   return Layers;
 }
 
-function paymentChannel(order: Order): "cash" | "bank" | "credit" {
+function paymentChannel(order: Order): PaymentAccent {
   if (isCreditPayment(order)) return "credit";
+  if (isTelebirrPayment(order)) return "telebirr";
   if (isBankPayment(order)) return "bank";
   return "cash";
 }
@@ -425,6 +434,7 @@ export default function Reports({
     const byChannel = {
       cash: [] as any[],
       bank: [] as any[],
+      telebirr: [] as any[],
       credit: [] as any[],
     };
 
@@ -435,6 +445,7 @@ export default function Reports({
     return {
       cash: aggregateCategoryQuantities(byChannel.cash),
       bank: aggregateCategoryQuantities(byChannel.bank),
+      telebirr: aggregateCategoryQuantities(byChannel.telebirr),
       credit: aggregateCategoryQuantities(byChannel.credit),
     };
   }, [reportRevenueOrders]);
@@ -628,7 +639,7 @@ export default function Reports({
           </p>
 
           {/* Payment Method Cards */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4">
             <Card className="border-blue-900 bg-blue-950/10 shadow-sm">
               <CardContent className="p-4 sm:p-6">
                 <div className="mb-2 flex items-center gap-2">
@@ -665,6 +676,24 @@ export default function Reports({
                 <CategorySoldBreakdown
                   items={paymentCategoryBreakdown.bank}
                   accent="bank"
+                />
+              </CardContent>
+            </Card>
+            <Card className="border-sky-900 bg-sky-950/10 shadow-sm">
+              <CardContent className="p-4 sm:p-6">
+                <div className="mb-2 flex items-center gap-2">
+                  <Smartphone className="h-4 w-4 text-sky-500" />
+                  <h3 className="text-sm font-semibold sm:text-base">Telebirr Payments</h3>
+                </div>
+                <p className="text-2xl font-bold tabular-nums sm:text-3xl">
+                  {reportData.telebirrPayments.amount.toLocaleString()} ETB
+                </p>
+                <p className="text-sm text-muted-foreground mt-1">
+                  {reportData.telebirrPayments.count} orders
+                </p>
+                <CategorySoldBreakdown
+                  items={paymentCategoryBreakdown.telebirr}
+                  accent="telebirr"
                 />
               </CardContent>
             </Card>

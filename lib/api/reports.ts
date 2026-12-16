@@ -4,6 +4,7 @@ import { saveAs } from "file-saver";
 import { UseFormReturn } from "react-hook-form";
 import {
   isBankPayment,
+  isTelebirrPayment,
   isCashPayment,
   isCreditPayment,
 } from "./cafeOrders";
@@ -215,16 +216,22 @@ export async function generateReport(
   const netSales = totalSales - totalCashouts;
   const analytics = buildCafeReportAnalytics(filteredOrders, items);
   const cashOrders = filteredOrders.filter(isCashPayment);
-  const bankOrders = filteredOrders.filter(isBankPayment);
+  // Bank and Telebirr are both non-cash (withBank); report them separately.
+  const electronicOrders = filteredOrders.filter(isBankPayment);
+  const telebirrOrders = filteredOrders.filter(isTelebirrPayment);
+  const bankOrders = electronicOrders.filter(
+    (order) => !isTelebirrPayment(order),
+  );
   const creditOrders = filteredOrders.filter(isCreditPayment);
 
   const grossCashAmount = sumCashOrderRevenueETB(cashOrders);
   const bankTipCashDeduction = sumBankTipCashDeductionsETB(filteredOrders);
-  const bankTipOrderCount = bankOrders.filter(
+  const bankTipOrderCount = electronicOrders.filter(
     (order) => getOrderBankTipCashDeduction(order) > 0,
   ).length;
   const netCashAmount = sumNetCashRevenueETB(filteredOrders);
   const bankAmount = sumBankOrderRevenueETB(bankOrders);
+  const telebirrAmount = sumBankOrderRevenueETB(telebirrOrders);
   const creditAmount = calculateTotalSales(creditOrders);
   const totalAmount = totalSales || 1;
 
@@ -246,6 +253,11 @@ export async function generateReport(
       count: bankOrders.length,
       amount: bankAmount,
       percentage: totalAmount > 0 ? (bankAmount / totalAmount) * 100 : 0,
+    },
+    telebirrPayments: {
+      count: telebirrOrders.length,
+      amount: telebirrAmount,
+      percentage: totalAmount > 0 ? (telebirrAmount / totalAmount) * 100 : 0,
     },
     bankTipCashDeductions: {
       count: bankTipOrderCount,

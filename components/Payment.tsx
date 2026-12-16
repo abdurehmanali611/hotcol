@@ -75,6 +75,7 @@ import {
 } from "@/lib/cafeTableOrder";
 import {
   buildAmountTablePaymentPlan,
+  PAY_METHOD_LABEL,
   type OrderPaymentChannel,
   type PrimaryAmountChannel,
 } from "@/lib/cafeAmountPayment";
@@ -110,6 +111,7 @@ interface PaymentProps {
     options?: {
       bankTransferAmount?: number;
       bankTipCashDeduction?: number;
+      telebirr?: boolean;
       silent?: boolean;
     },
   ) => Promise<any>;
@@ -170,7 +172,7 @@ export default function PaymentComponent({
     Record<
       number,
       {
-        primaryChannel: "cash" | "bank";
+        primaryChannel: PrimaryAmountChannel;
         amount: string;
       }
     >
@@ -531,6 +533,7 @@ export default function PaymentComponent({
       const {
         order,
         withBank,
+        telebirr,
         bankTransferAmount,
         bankTipCashDeduction,
       } = channel;
@@ -544,6 +547,7 @@ export default function PaymentComponent({
           silent: true,
           ...(payWithBank
             ? {
+                telebirr: telebirr === true,
                 ...(bankTransferAmount != null
                   ? { bankTransferAmount }
                   : {}),
@@ -559,6 +563,7 @@ export default function PaymentComponent({
         ...result,
         payment: "Paid",
         withBank: payWithBank,
+        telebirr: payWithBank && telebirr === true,
       });
     }
 
@@ -568,11 +573,12 @@ export default function PaymentComponent({
 
   const settleCompletedOrders = async (
     completedOrders: Order[],
-    bank: boolean,
+    method: PrimaryAmountChannel,
   ): Promise<Order[]> => {
     const channels: OrderPaymentChannel[] = completedOrders.map((order) => ({
       order,
-      withBank: bank,
+      withBank: method !== "cash",
+      telebirr: method === "telebirr",
     }));
     return settleOrdersWithChannels(channels);
   };
@@ -641,7 +647,7 @@ export default function PaymentComponent({
       }));
 
       toast.success(
-        `Table settled — cash ${plan.requestedCash.toFixed(2)} ETB, bank ${plan.requestedBank.toFixed(2)} ETB`,
+        `Table settled — cash ${plan.requestedCash.toFixed(2)} ETB, ${primaryChannel === "telebirr" ? "Telebirr" : "bank"} ${plan.requestedBank.toFixed(2)} ETB`,
       );
 
       await onRefresh();
@@ -653,11 +659,11 @@ export default function PaymentComponent({
     }
   };
 
-  // Handle cash or bank payment for single order
+  // Handle cash, bank or Telebirr payment for single order
   const handlePaymentMethod = async (
     id: number,
     order: Order,
-    bank: boolean, // true for bank, false for cash
+    method: PrimaryAmountChannel,
   ) => {
     setProcessingPayment(id);
     setDialogOpen(false);
@@ -666,7 +672,8 @@ export default function PaymentComponent({
         id,
         order,
         order.price * order.orderAmount,
-        bank,
+        method !== "cash",
+        { telebirr: method === "telebirr" },
       );
       const updatedOrder = { ...order, ...result, payment: "Paid" };
 
@@ -692,7 +699,7 @@ export default function PaymentComponent({
         await updateTablePayment(tableUpdateData);
       }
 
-      toast.success(`Payment processed via ${bank ? "Bank" : "Cash"}`);
+      toast.success(`Payment processed via ${PAY_METHOD_LABEL[method]}`);
       await onRefresh();
     } catch (error) {
       console.error("Payment processing error:", error);
@@ -806,8 +813,11 @@ export default function PaymentComponent({
     }
   };
 
-  // Handle cash or bank payment for all orders at a table
-  const handlePayAllForTable = async (tableNo: number, bank: boolean) => {
+  // Handle cash, bank or Telebirr payment for all orders at a table
+  const handlePayAllForTable = async (
+    tableNo: number,
+    method: PrimaryAmountChannel,
+  ) => {
     const tableOrders = groupedOrders[tableNo];
     if (!tableOrders) return;
 
@@ -818,8 +828,8 @@ export default function PaymentComponent({
       const completedOrders = tableOrders.filter((order) =>
         isReadyForPayment(order),
       );
-      await settleCompletedOrders(completedOrders, bank);
-      toast.success(`Batch payment processed via ${bank ? "Bank" : "Cash"}`);
+      await settleCompletedOrders(completedOrders, method);
+      toast.success(`Batch payment processed via ${PAY_METHOD_LABEL[method]}`);
       await onRefresh();
     } catch (error) {
       console.error("Batch payment processing error:", error);
@@ -837,15 +847,17 @@ export default function PaymentComponent({
     resetCorporateCreditFields();
   };
 
-  const handlePayAllForSelectedTables = async (bank: boolean) => {
+  const handlePayAllForSelectedTables = async (
+    method: PrimaryAmountChannel,
+  ) => {
     if (selectedReadyTableOrders.length === 0) return;
 
     setProcessingMultiTable(true);
 
     try {
-      await settleCompletedOrders(selectedReadyTableOrders, bank);
+      await settleCompletedOrders(selectedReadyTableOrders, method);
       toast.success(
-        `Paid ${selectedReadyTableOrders.length} order${selectedReadyTableOrders.length === 1 ? "" : "s"} across ${selectedReadyTables.size} table${selectedReadyTables.size === 1 ? "" : "s"} via ${bank ? "bank" : "cash"}`,
+        `Paid ${selectedReadyTableOrders.length} order${selectedReadyTableOrders.length === 1 ? "" : "s"} across ${selectedReadyTables.size} table${selectedReadyTables.size === 1 ? "" : "s"} via ${PAY_METHOD_LABEL[method]}`,
       );
       setSelectedReadyTables(new Set());
       setMultiTablePayOpen(false);
@@ -1222,11 +1234,11 @@ export default function PaymentComponent({
               <h4 className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">
                 Payment method
               </h4>
-              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
                 <Button
                   size="lg"
                   className="flex h-auto cursor-pointer flex-col items-center gap-2 py-5"
-                  onClick={() => handlePayAllForSelectedTables(false)}
+                  onClick={() => handlePayAllForSelectedTables("cash")}
                   disabled={processingMultiTable}
                   variant="outline"
                 >
@@ -1244,7 +1256,7 @@ export default function PaymentComponent({
                 <Button
                   size="lg"
                   className="flex h-auto cursor-pointer flex-col items-center gap-2 py-5"
-                  onClick={() => handlePayAllForSelectedTables(true)}
+                  onClick={() => handlePayAllForSelectedTables("bank")}
                   disabled={processingMultiTable}
                   variant="outline"
                 >
@@ -1256,6 +1268,21 @@ export default function PaymentComponent({
                     <p className="font-bold">Bank</p>
                     <p className="text-[11px] text-muted-foreground">
                       Transfer
+                    </p>
+                  </div>
+                </Button>
+                <Button
+                  size="lg"
+                  className="flex h-auto cursor-pointer flex-col items-center gap-2 py-5"
+                  onClick={() => handlePayAllForSelectedTables("telebirr")}
+                  disabled={processingMultiTable}
+                  variant="outline"
+                >
+                  <Icon icon="noto:mobile-phone" className="text-3xl" />
+                  <div className="text-center">
+                    <p className="font-bold">Telebirr</p>
+                    <p className="text-[11px] text-muted-foreground">
+                      Mobile money
                     </p>
                   </div>
                 </Button>
@@ -1725,15 +1752,15 @@ export default function PaymentComponent({
                                     Select Payment Method:
                                   </h4>
 
-                                  {/* Cash and Bank buttons */}
-                                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 items-center">
+                                  {/* Cash, Bank and Telebirr buttons */}
+                                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 items-center">
                                     <Button
                                       size="lg"
                                       className="cursor-pointer flex flex-col items-center gap-2 h-auto py-6"
                                       onClick={() =>
                                         handlePayAllForTable(
                                           parseInt(tableNo.toString()),
-                                          false,
+                                          "cash",
                                         )
                                       }
                                       disabled={
@@ -1751,7 +1778,7 @@ export default function PaymentComponent({
                                           Cash
                                         </h2>
                                         <p className="text-xs text-muted-foreground">
-                                          Pay with cash (withBank=false)
+                                          Pay with cash
                                         </p>
                                       </div>
                                     </Button>
@@ -1761,7 +1788,7 @@ export default function PaymentComponent({
                                       onClick={() =>
                                         handlePayAllForTable(
                                           parseInt(tableNo.toString()),
-                                          true, // true for bank
+                                          "bank",
                                         )
                                       }
                                       disabled={
@@ -1779,7 +1806,35 @@ export default function PaymentComponent({
                                           Bank Transfer
                                         </h2>
                                         <p className="text-xs text-muted-foreground">
-                                          Electronic payment (withBank=true)
+                                          Electronic payment
+                                        </p>
+                                      </div>
+                                    </Button>
+                                    <Button
+                                      size="lg"
+                                      className="cursor-pointer flex flex-col items-center gap-2 h-auto py-6"
+                                      onClick={() =>
+                                        handlePayAllForTable(
+                                          parseInt(tableNo.toString()),
+                                          "telebirr",
+                                        )
+                                      }
+                                      disabled={
+                                        processingAll ===
+                                        parseInt(tableNo.toString())
+                                      }
+                                      variant="outline"
+                                    >
+                                      <Icon
+                                        icon="noto:mobile-phone"
+                                        className="text-4xl mb-2"
+                                      />
+                                      <div>
+                                        <h2 className="font-bold text-lg">
+                                          Telebirr
+                                        </h2>
+                                        <p className="text-xs text-muted-foreground">
+                                          Mobile money
                                         </p>
                                       </div>
                                     </Button>
@@ -2021,7 +2076,7 @@ export default function PaymentComponent({
 
                                 <div className="space-y-4 py-4">
                                   {/* Cash and Bank options for single order */}
-                                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                                     <Button
                                       size="lg"
                                       className="cursor-pointer flex flex-col items-center gap-2 h-auto py-6"
@@ -2029,7 +2084,7 @@ export default function PaymentComponent({
                                         handlePaymentMethod(
                                           order.id,
                                           order,
-                                          false, // false for cash
+                                          "cash",
                                         );
                                       }}
                                       disabled={
@@ -2042,9 +2097,6 @@ export default function PaymentComponent({
                                         className="text-3xl"
                                       />
                                       <h2 className="font-semibold">Cash</h2>
-                                      <p className="text-xs text-muted-foreground">
-                                        (withBank=false)
-                                      </p>
                                     </Button>
                                     <Button
                                       size="lg"
@@ -2053,7 +2105,7 @@ export default function PaymentComponent({
                                         handlePaymentMethod(
                                           order.id,
                                           order,
-                                          true, // true for bank
+                                          "bank",
                                         );
                                       }}
                                       disabled={
@@ -2066,9 +2118,27 @@ export default function PaymentComponent({
                                         className="text-3xl"
                                       />
                                       <h2 className="font-semibold">Bank</h2>
-                                      <p className="text-xs text-muted-foreground">
-                                        (withBank=true)
-                                      </p>
+                                    </Button>
+                                    <Button
+                                      size="lg"
+                                      className="cursor-pointer flex flex-col items-center gap-2 h-auto py-6"
+                                      onClick={() => {
+                                        handlePaymentMethod(
+                                          order.id,
+                                          order,
+                                          "telebirr",
+                                        );
+                                      }}
+                                      disabled={
+                                        processingPayment === selectedOrderId
+                                      }
+                                      variant="outline"
+                                    >
+                                      <Icon
+                                              icon="noto:mobile-phone"
+                                        className="text-3xl"
+                                      />
+                                      <h2 className="font-semibold">Telebirr</h2>
                                     </Button>
                                   </div>
 
@@ -2281,7 +2351,7 @@ export default function PaymentComponent({
                                       </AlertDialogHeader>
 
                                       <div className="space-y-4 py-4">
-                                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                                           <Button
                                             size="lg"
                                             className="cursor-pointer flex flex-col items-center gap-2 h-auto py-6"
@@ -2289,7 +2359,7 @@ export default function PaymentComponent({
                                               handlePaymentMethod(
                                                 order.id,
                                                 order,
-                                                false,
+                                                "cash",
                                               )
                                             }
                                             disabled={
@@ -2313,7 +2383,7 @@ export default function PaymentComponent({
                                               handlePaymentMethod(
                                                 order.id,
                                                 order,
-                                                true,
+                                                "bank",
                                               )
                                             }
                                             disabled={
@@ -2328,6 +2398,30 @@ export default function PaymentComponent({
                                             />
                                             <h2 className="font-semibold">
                                               Bank
+                                            </h2>
+                                          </Button>
+                                          <Button
+                                            size="lg"
+                                            className="cursor-pointer flex flex-col items-center gap-2 h-auto py-6"
+                                            onClick={() =>
+                                              handlePaymentMethod(
+                                                order.id,
+                                                order,
+                                                "telebirr",
+                                              )
+                                            }
+                                            disabled={
+                                              processingPayment ===
+                                              selectedOrderId
+                                            }
+                                            variant="outline"
+                                          >
+                                            <Icon
+                                              icon="noto:mobile-phone"
+                                              className="text-3xl"
+                                            />
+                                            <h2 className="font-semibold">
+                                              Telebirr
                                             </h2>
                                           </Button>
                                         </div>
