@@ -54,7 +54,7 @@ function BrandMark({ size = "md" }: { size?: "sm" | "md" }) {
             size === "sm" ? "text-lg" : "text-[1.45rem]",
           )}
         >
-          HOTCOL
+          HOSTPILOT
         </p>
         <p
           className={cn(

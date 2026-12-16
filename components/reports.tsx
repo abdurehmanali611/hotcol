@@ -11,13 +11,10 @@ import {
   CheckCircle2,
   XCircle,
   Wallet,
-  History,
   Hourglass,
   AlertTriangle,
   BarChart3,
   PieChart as PieChartIcon,
-  CreditCard,
-  Smartphone,
   Utensils,
   Coffee,
   Package,
@@ -37,6 +34,10 @@ import {
   CartesianGrid,
 } from "recharts";
 import { cn } from "@/lib/utils";
+import {
+  PaymentMethodSummary,
+  type PaymentMethodKey,
+} from "@/components/cafe/PaymentMethodSummary";
 import { CafeOrderModeChangeNotice } from "@/components/cafe/CafeOrderModeChangeNotice";
 import { useCafeOrderMode } from "@/hooks/useCafeOrderMode";
 import { isAnalogCafeOrderMode } from "@/lib/cafeOrderMode";
@@ -149,7 +150,7 @@ const COLORS = [
 ];
 
 type CategoryQty = { name: string; quantity: number };
-type PaymentAccent = "cash" | "bank" | "telebirr" | "credit";
+type PaymentAccent = PaymentMethodKey;
 
 const PAYMENT_ACCENT: Record<
   PaymentAccent,
@@ -161,28 +162,28 @@ const PAYMENT_ACCENT: Record<
   }
 > = {
   cash: {
-    panel: "border-blue-500/10 bg-blue-500/[0.03]",
-    pill: "bg-muted/40 text-muted-foreground",
-    iconWrap: "bg-muted/50 text-muted-foreground",
-    bar: "bg-blue-500/35",
+    panel: "border-emerald-500/15 bg-background/70",
+    pill: "bg-emerald-500/10 text-emerald-700 dark:text-emerald-300",
+    iconWrap: "bg-emerald-500/10 text-emerald-600 dark:text-emerald-300",
+    bar: "bg-emerald-500/70",
   },
   bank: {
-    panel: "border-emerald-500/10 bg-emerald-500/[0.03]",
-    pill: "bg-muted/40 text-muted-foreground",
-    iconWrap: "bg-muted/50 text-muted-foreground",
-    bar: "bg-emerald-500/35",
+    panel: "border-sky-500/15 bg-background/70",
+    pill: "bg-sky-500/10 text-sky-700 dark:text-sky-300",
+    iconWrap: "bg-sky-500/10 text-sky-600 dark:text-sky-300",
+    bar: "bg-sky-500/70",
   },
   telebirr: {
-    panel: "border-sky-500/10 bg-sky-500/[0.03]",
-    pill: "bg-muted/40 text-muted-foreground",
-    iconWrap: "bg-muted/50 text-muted-foreground",
-    bar: "bg-sky-500/35",
+    panel: "border-violet-500/15 bg-background/70",
+    pill: "bg-violet-500/10 text-violet-700 dark:text-violet-300",
+    iconWrap: "bg-violet-500/10 text-violet-600 dark:text-violet-300",
+    bar: "bg-violet-500/70",
   },
   credit: {
-    panel: "border-purple-500/10 bg-purple-500/[0.03]",
-    pill: "bg-muted/40 text-muted-foreground",
-    iconWrap: "bg-muted/50 text-muted-foreground",
-    bar: "bg-purple-500/35",
+    panel: "border-amber-500/15 bg-background/70",
+    pill: "bg-amber-500/10 text-amber-700 dark:text-amber-300",
+    iconWrap: "bg-amber-500/10 text-amber-600 dark:text-amber-300",
+    bar: "bg-amber-500/70",
   },
 };
 
@@ -638,84 +639,54 @@ export default function Reports({
             {profitMessage}
           </p>
 
-          {/* Payment Method Cards */}
-          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4">
-            <Card className="border-blue-900 bg-blue-950/10 shadow-sm">
-              <CardContent className="p-4 sm:p-6">
-                <div className="mb-2 flex items-center gap-2">
-                  <Wallet className="h-4 w-4 text-blue-500" />
-                  <h3 className="text-sm font-semibold sm:text-base">Cash Payments</h3>
-                </div>
-                <p className="text-2xl font-bold tabular-nums sm:text-3xl">
-                  {reportData.cashPayments.amount.toLocaleString()} ETB
-                </p>
-                <p className="text-sm text-muted-foreground mt-1">
-                  {reportData.cashPayments.count} orders
-                  {reportData.cashPayments.tipCashDeduction > 0
-                    ? ` · ${reportData.cashPayments.tipCashDeduction.toLocaleString()} ETB tip cash deducted`
-                    : ""}
-                </p>
-                <CategorySoldBreakdown
-                  items={paymentCategoryBreakdown.cash}
-                  accent="cash"
-                />
-              </CardContent>
-            </Card>
-            <Card className="border-green-900 bg-green-950/10 shadow-sm">
-              <CardContent className="p-4 sm:p-6">
-                <div className="mb-2 flex items-center gap-2">
-                  <History className="h-4 w-4 text-green-500" />
-                  <h3 className="text-sm font-semibold sm:text-base">Bank Payments</h3>
-                </div>
-                <p className="text-2xl font-bold tabular-nums sm:text-3xl">
-                  {reportData.bankPayments.amount.toLocaleString()} ETB
-                </p>
-                <p className="text-sm text-muted-foreground mt-1">
-                  {reportData.bankPayments.count} orders
-                </p>
-                <CategorySoldBreakdown
-                  items={paymentCategoryBreakdown.bank}
-                  accent="bank"
-                />
-              </CardContent>
-            </Card>
-            <Card className="border-sky-900 bg-sky-950/10 shadow-sm">
-              <CardContent className="p-4 sm:p-6">
-                <div className="mb-2 flex items-center gap-2">
-                  <Smartphone className="h-4 w-4 text-sky-500" />
-                  <h3 className="text-sm font-semibold sm:text-base">Telebirr Payments</h3>
-                </div>
-                <p className="text-2xl font-bold tabular-nums sm:text-3xl">
-                  {reportData.telebirrPayments.amount.toLocaleString()} ETB
-                </p>
-                <p className="text-sm text-muted-foreground mt-1">
-                  {reportData.telebirrPayments.count} orders
-                </p>
-                <CategorySoldBreakdown
-                  items={paymentCategoryBreakdown.telebirr}
-                  accent="telebirr"
-                />
-              </CardContent>
-            </Card>
-            <Card className="border-purple-900 bg-purple-950/10 shadow-sm">
-              <CardContent className="p-4 sm:p-6">
-                <div className="mb-2 flex items-center gap-2">
-                  <CreditCard className="h-4 w-4 text-purple-500" />
-                  <h3 className="text-sm font-semibold sm:text-base">Credit Payments</h3>
-                </div>
-                <p className="text-2xl font-bold tabular-nums sm:text-3xl">
-                  {reportData.creditPayments.amount.toLocaleString()} ETB
-                </p>
-                <p className="text-sm text-muted-foreground mt-1">
-                  {reportData.creditPayments.count} orders
-                </p>
-                <CategorySoldBreakdown
-                  items={paymentCategoryBreakdown.credit}
-                  accent="credit"
-                />
-              </CardContent>
-            </Card>
-          </div>
+          <PaymentMethodSummary
+            totals={{
+              cash: {
+                amount: reportData.cashPayments.amount,
+                count: reportData.cashPayments.count,
+                note:
+                  reportData.cashPayments.tipCashDeduction > 0
+                    ? `${reportData.cashPayments.tipCashDeduction.toLocaleString()} ETB tip cash deducted`
+                    : undefined,
+                details: (
+                  <CategorySoldBreakdown
+                    items={paymentCategoryBreakdown.cash}
+                    accent="cash"
+                  />
+                ),
+              },
+              bank: {
+                amount: reportData.bankPayments.amount,
+                count: reportData.bankPayments.count,
+                details: (
+                  <CategorySoldBreakdown
+                    items={paymentCategoryBreakdown.bank}
+                    accent="bank"
+                  />
+                ),
+              },
+              telebirr: {
+                amount: reportData.telebirrPayments.amount,
+                count: reportData.telebirrPayments.count,
+                details: (
+                  <CategorySoldBreakdown
+                    items={paymentCategoryBreakdown.telebirr}
+                    accent="telebirr"
+                  />
+                ),
+              },
+              credit: {
+                amount: reportData.creditPayments.amount,
+                count: reportData.creditPayments.count,
+                details: (
+                  <CategorySoldBreakdown
+                    items={paymentCategoryBreakdown.credit}
+                    accent="credit"
+                  />
+                ),
+              },
+            }}
+          />
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             <Card className="bg-card border">
