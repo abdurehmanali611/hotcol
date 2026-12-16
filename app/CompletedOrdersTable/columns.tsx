@@ -20,6 +20,7 @@ export type Order = {
   payment: string;
   withBank?: boolean | null;
   telebirr?: boolean | null;
+  telebirrAmount?: number | null;
   credit?: boolean | null;
   credittorName?: string | null;
   creditAmount?: number | null;
@@ -114,6 +115,13 @@ export function buildCompletedOrderColumns(
         return (
           <div className="inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider bg-sky-100 text-sky-700">
             Telebirr
+          </div>
+        );
+      }
+      if (order.withBank === true && Number(order.telebirrAmount) > 0) {
+        return (
+          <div className="inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider bg-sky-100 text-sky-700">
+            Bank + Telebirr
           </div>
         );
       }

@@ -120,6 +120,7 @@ export async function fetchOrders(options?: { fresh?: boolean }): Promise<Order[
           payment
           withBank
           telebirr
+          telebirrAmount
           credit
           credittorName
           creditAmount
@@ -483,6 +484,7 @@ export async function updateOrderPayment(
     bankTransferAmount?: number | null;
     bankTipCashDeduction?: number | null;
     telebirr?: boolean;
+    telebirrAmount?: number;
   },
 ) {
   try {
@@ -492,6 +494,7 @@ export async function updateOrderPayment(
         $payment: String
         $withBank: Boolean
         $telebirr: Boolean
+        $telebirrAmount: Float
         $bankTransferAmount: Float
         $bankTipCashDeduction: Float
       ) {
@@ -500,6 +503,7 @@ export async function updateOrderPayment(
           payment: $payment
           withBank: $withBank
           telebirr: $telebirr
+          telebirrAmount: $telebirrAmount
           bankTransferAmount: $bankTransferAmount
           bankTipCashDeduction: $bankTipCashDeduction
         ) {
@@ -512,6 +516,7 @@ export async function updateOrderPayment(
           price
           withBank
           telebirr
+          telebirrAmount
           bankTransferAmount
           bankTipCashDeduction
         }
@@ -519,7 +524,10 @@ export async function updateOrderPayment(
     `;
 
     const variables: Record<string, unknown> = { id, payment, withBank };
-    if (withBank) variables.telebirr = options?.telebirr === true;
+    if (withBank) {
+      variables.telebirr = options?.telebirr === true;
+      variables.telebirrAmount = options?.telebirrAmount ?? null;
+    }
     if (options?.bankTransferAmount !== undefined) {
       variables.bankTransferAmount = options.bankTransferAmount;
     }
@@ -685,6 +693,9 @@ export function isTelebirrPayment(order: Order): boolean {
 export function getPaymentMethod(order: Order): string {
   if (order.credit === true && order.withBank === null) return "Credit";
   if (isTelebirrPayment(order)) return "Telebirr";
+  if (order.withBank === true && Number(order.telebirrAmount) > 0) {
+    return "Bank + Telebirr";
+  }
   if (order.withBank === true) return "Bank";
   if (order.withBank === false) return "Cash";
   return "Unknown";

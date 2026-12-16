@@ -4,8 +4,11 @@ import { useMemo } from "react";
 import type { Order } from "@/lib/actions";
 import { cafeOrderLineTotalETB } from "@/lib/cafeBankPayment";
 import {
-  buildAmountTablePaymentPlan,
+  buildSplitPaymentPlan,
+  PAY_METHOD_LABEL,
+  SPLIT_MODES,
   type PrimaryAmountChannel,
+  type SplitMode,
 } from "@/lib/cafeAmountPayment";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -47,29 +50,25 @@ const MODE_OPTIONS = [
   },
 ] as const;
 
-const PRIMARY_OPTIONS = [
-  {
-    value: "cash" as const,
-    label: "Cash",
+const METHOD_STYLE: Record<
+  PrimaryAmountChannel,
+  { icon: typeof Banknote; card: string }
+> = {
+  cash: {
     icon: Banknote,
-    active:
-      "bg-emerald-50 text-emerald-900 shadow-sm ring-1 ring-emerald-200/80 dark:bg-emerald-950/40 dark:text-emerald-100 dark:ring-emerald-900/60",
+    card: "border-emerald-200/70 bg-emerald-50/40 dark:border-emerald-900/50 dark:bg-emerald-950/20",
   },
-  {
-    value: "bank" as const,
-    label: "Bank",
+  bank: {
     icon: Building2,
-    active:
-      "bg-sky-50 text-sky-900 shadow-sm ring-1 ring-sky-200/80 dark:bg-sky-950/40 dark:text-sky-100 dark:ring-sky-900/60",
+    card: "border-sky-200/70 bg-sky-50/40 dark:border-sky-900/50 dark:bg-sky-950/20",
   },
-  {
-    value: "telebirr" as const,
-    label: "Telebirr",
+  telebirr: {
     icon: Smartphone,
-    active:
-      "bg-sky-50 text-sky-900 shadow-sm ring-1 ring-sky-200/80 dark:bg-sky-950/40 dark:text-sky-100 dark:ring-sky-900/60",
+    card: "border-violet-200/70 bg-violet-50/40 dark:border-violet-900/50 dark:bg-violet-950/20",
   },
-] as const;
+};
+
+const SPLIT_OPTIONS = Object.keys(SPLIT_MODES) as SplitMode[];
 
 function formatETB(amount: number): string {
   return amount.toLocaleString("en-US", {
@@ -87,8 +86,8 @@ type Props = {
   awaitingWaiterApproval?: boolean;
   mode: TablePaymentMode;
   onModeChange: (mode: TablePaymentMode) => void;
-  primaryChannel: PrimaryAmountChannel;
-  onPrimaryChannelChange: (channel: PrimaryAmountChannel) => void;
+  splitMode: SplitMode;
+  onSplitModeChange: (mode: SplitMode) => void;
   amountInput: string;
   onAmountInputChange: (value: string) => void;
   processing: boolean;
@@ -105,8 +104,8 @@ export function CafeTablePaymentModePanel({
   awaitingWaiterApproval = false,
   mode,
   onModeChange,
-  primaryChannel,
-  onPrimaryChannelChange,
+  splitMode,
+  onSplitModeChange,
   amountInput,
   onAmountInputChange,
   processing,
@@ -125,57 +124,30 @@ export function CafeTablePaymentModePanel({
     return Math.min(Math.max(0, parsedAmount), tableTotal);
   }, [parsedAmount, tableTotal]);
 
-  const remainderChannel: PrimaryAmountChannel =
-    primaryChannel === "cash" ? "bank" : "cash";
-
   const remainderAmount = useMemo(
     () => Math.max(0, tableTotal - effectivePrimary),
     [tableTotal, effectivePrimary],
   );
 
-  const allocatedSplit = useMemo(() => {
-    if (
-      !Number.isFinite(parsedAmount) ||
-      parsedAmount <= 0 ||
-      completedOrders.length === 0
-    ) {
-      return null;
-    }
-    return buildAmountTablePaymentPlan(
-      completedOrders,
-      parsedAmount,
-      primaryChannel,
-    );
-  }, [completedOrders, parsedAmount, primaryChannel]);
-
-  const displayCash = allocatedSplit?.requestedCash ?? 0;
-  const displayBank = allocatedSplit?.requestedBank ?? 0;
-
   const isFullSingleChannel =
     effectivePrimary >= tableTotal - 0.001 && tableTotal > 0;
 
+  const { entered, auto } = SPLIT_MODES[splitMode];
+  const EnteredIcon = METHOD_STYLE[entered].icon;
+  const enteredLabel = `${PAY_METHOD_LABEL[entered]} amount`;
+  const autoLabel = `${PAY_METHOD_LABEL[auto]} (auto)`;
+
+  const plan = useMemo(() => {
+    if (!Number.isFinite(parsedAmount) || parsedAmount <= 0 || completedOrders.length === 0) {
+      return null;
+    }
+    return buildSplitPaymentPlan(completedOrders, parsedAmount, splitMode);
+  }, [completedOrders, parsedAmount, splitMode]);
+
   const canSubmit =
     allOrdersCompleted &&
-    completedOrders.length > 0 &&
-    Number.isFinite(parsedAmount) &&
-    parsedAmount > 0 &&
-    parsedAmount <= tableTotal + 0.001 &&
-    allocatedSplit != null &&
-    (primaryChannel === "cash"
-      ? allocatedSplit.cashChannels.length > 0 ||
-        allocatedSplit.bankChannels.length > 0
-      : allocatedSplit.bankChannels.length > 0 ||
-        allocatedSplit.cashChannels.length > 0);
-
-  const electronicName = primaryChannel === "telebirr" ? "Telebirr" : "bank";
-  const primaryLabel =
-    primaryChannel === "cash"
-      ? "Cash received"
-      : primaryChannel === "telebirr"
-        ? "Telebirr received"
-        : "Bank transfer";
-  const remainderLabel =
-    remainderChannel === "cash" ? "Cash (auto)" : "Bank (auto)";
+    plan != null &&
+    parsedAmount <= tableTotal + 0.001;
 
   return (
     <div className="mb-6 overflow-hidden rounded-xl border border-border/60 bg-card shadow-sm">
@@ -260,27 +232,23 @@ export function CafeTablePaymentModePanel({
               </div>
 
               <div className="space-y-2">
-                <p className="text-sm font-medium">Customer paid via</p>
-                <div className="inline-flex w-full gap-1 rounded-xl border border-border/50 bg-background/60 p-1 sm:w-auto">
-                  {PRIMARY_OPTIONS.map(({ value, label, icon: Icon, active }) => {
-                    const isActive = primaryChannel === value;
-                    return (
-                      <button
-                        key={value}
-                        type="button"
-                        onClick={() => onPrimaryChannelChange(value)}
-                        className={cn(
-                          "inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg px-4 py-2.5 text-sm font-medium transition-all sm:flex-none",
-                          isActive
-                            ? active
-                            : "text-muted-foreground hover:bg-muted/60 hover:text-foreground",
-                        )}
-                      >
-                        <Icon className="h-4 w-4 shrink-0" />
-                        {label}
-                      </button>
-                    );
-                  })}
+                <p className="text-sm font-medium">Customer paid with</p>
+                <div className="inline-flex w-full flex-wrap gap-1 rounded-xl border border-border/50 bg-background/60 p-1">
+                  {SPLIT_OPTIONS.map((mode) => (
+                    <button
+                      key={mode}
+                      type="button"
+                      onClick={() => onSplitModeChange(mode)}
+                      className={cn(
+                        "inline-flex flex-1 items-center justify-center whitespace-nowrap rounded-lg px-3 py-2 text-sm font-medium transition-all",
+                        splitMode === mode
+                          ? "bg-background text-foreground shadow-sm ring-1 ring-border"
+                          : "text-muted-foreground hover:bg-muted/60 hover:text-foreground",
+                      )}
+                    >
+                      {SPLIT_MODES[mode].label}
+                    </button>
+                  ))}
                 </div>
               </div>
 
@@ -296,22 +264,11 @@ export function CafeTablePaymentModePanel({
                 </div>
 
                 <div
-                  className={cn(
-                    "rounded-xl border px-4 py-3.5",
-                    primaryChannel === "cash"
-                      ? "border-emerald-200/70 bg-emerald-50/40 dark:border-emerald-900/50 dark:bg-emerald-950/20"
-                      : "border-sky-200/70 bg-sky-50/40 dark:border-sky-900/50 dark:bg-sky-950/20",
-                  )}
+                  className={cn("rounded-xl border px-4 py-3.5", METHOD_STYLE[entered].card)}
                 >
                   <div className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
-                    {primaryChannel === "cash" ? (
-                      <Banknote className="h-3.5 w-3.5" />
-                    ) : primaryChannel === "telebirr" ? (
-                      <Smartphone className="h-3.5 w-3.5" />
-                    ) : (
-                      <Building2 className="h-3.5 w-3.5" />
-                    )}
-                    {primaryLabel}
+                    <EnteredIcon className="h-3.5 w-3.5" />
+                    {enteredLabel}
                   </div>
                   <div className="relative mt-2">
                     <Input
@@ -329,22 +286,17 @@ export function CafeTablePaymentModePanel({
                 </div>
 
                 <div
-                  className={cn(
-                    "rounded-xl border px-4 py-3.5",
-                    remainderChannel === "cash"
-                      ? "border-emerald-200/70 bg-emerald-50/40 dark:border-emerald-900/50 dark:bg-emerald-950/20"
-                      : "border-sky-200/70 bg-sky-50/40 dark:border-sky-900/50 dark:bg-sky-950/20",
-                  )}
+                  className={cn("rounded-xl border px-4 py-3.5", METHOD_STYLE[auto].card)}
                 >
                   <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
-                    {remainderLabel}
+                    {autoLabel}
                   </p>
                   <p className="mt-1 text-2xl font-bold tabular-nums tracking-tight">
                     {formatETB(remainderAmount)}
                   </p>
                   <p className="mt-0.5 text-xs text-muted-foreground">
                     {isFullSingleChannel
-                      ? `Full ${primaryChannel} — no remainder`
+                      ? `Full ${PAY_METHOD_LABEL[entered]} — no remainder`
                       : "Table total minus entered amount"}
                   </p>
                 </div>
@@ -353,50 +305,16 @@ export function CafeTablePaymentModePanel({
               <div className="flex flex-col gap-3 border-t border-border/50 pt-4 sm:flex-row sm:items-center sm:justify-between">
                 <div className="text-sm text-muted-foreground">
                   <span className="font-medium text-foreground">
-                    {formatETB(displayCash)} cash
+                    {formatETB(plan?.enteredAmount ?? 0)} {PAY_METHOD_LABEL[entered]}
                   </span>
                   {" + "}
                   <span className="font-medium text-foreground">
-                    {formatETB(displayBank)} {electronicName}
+                    {formatETB(plan?.autoAmount ?? 0)} {PAY_METHOD_LABEL[auto]}
                   </span>
-                  {allocatedSplit &&
-                  completedOrders.length === 1 &&
-                  allocatedSplit.requestedCash > 0.001 &&
-                  allocatedSplit.requestedBank > 0.001 ? (
-                    <span className="block text-xs">
-                      One line split — {formatETB(allocatedSplit.requestedCash)}{" "}
-                      cash + {formatETB(allocatedSplit.requestedBank)} {electronicName} on
-                      this item
-                    </span>
-                  ) : allocatedSplit &&
-                    primaryChannel === "cash" &&
-                    allocatedSplit.cashLineTotal + allocatedSplit.bankLineTotal >
-                      0 ? (
-                    <span className="block text-xs">
-                      {allocatedSplit.cashChannels.length} cash item
-                      {allocatedSplit.cashChannels.length === 1 ? "" : "s"} (
-                      {formatETB(allocatedSplit.cashLineTotal)}) ·{" "}
-                      {allocatedSplit.bankChannels.length} {electronicName} item
-                      {allocatedSplit.bankChannels.length === 1 ? "" : "s"} at
-                      line totals ({formatETB(allocatedSplit.bankLineTotal)})
-                    </span>
-                  ) : allocatedSplit &&
-                    primaryChannel !== "cash" &&
-                    allocatedSplit.cashLineTotal + allocatedSplit.bankLineTotal >
-                      0 ? (
-                    <span className="block text-xs">
-                      {allocatedSplit.bankChannels.length} {electronicName} item
-                      {allocatedSplit.bankChannels.length === 1 ? "" : "s"} (
-                      {formatETB(allocatedSplit.requestedBank)} transfer) ·{" "}
-                      {allocatedSplit.cashChannels.length} cash item
-                      {allocatedSplit.cashChannels.length === 1 ? "" : "s"} (
-                      {formatETB(allocatedSplit.cashLineTotal)})
-                    </span>
-                  ) : (
-                    <span className="block text-xs">
-                      Remainder is calculated automatically from the table total.
-                    </span>
-                  )}
+                  <span className="block text-xs">
+                    Enter the {PAY_METHOD_LABEL[entered]} amount; {PAY_METHOD_LABEL[auto]} is
+                    calculated from the table total.
+                  </span>
                 </div>
                 <Button
                   type="button"

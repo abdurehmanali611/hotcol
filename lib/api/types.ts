@@ -56,6 +56,7 @@ export interface Order {
   payment: string;
   withBank?: boolean | null;
   telebirr?: boolean | null;
+  telebirrAmount?: number | null;
   credit?: boolean | null;
   credittorName?: string | null;
   creditAmount?: number | null;

@@ -15,6 +15,7 @@ import {
 import {
   getOrderBankTipCashDeduction,
   sumBankOrderRevenueETB,
+  sumTelebirrRevenueETB,
   sumBankTipCashDeductionsETB,
   sumCashOrderRevenueETB,
   sumNetCashRevenueETB,
@@ -218,7 +219,9 @@ export async function generateReport(
   const cashOrders = filteredOrders.filter(isCashPayment);
   // Bank and Telebirr are both non-cash (withBank); report them separately.
   const electronicOrders = filteredOrders.filter(isBankPayment);
-  const telebirrOrders = filteredOrders.filter(isTelebirrPayment);
+  const telebirrOrders = electronicOrders.filter(
+    (order) => isTelebirrPayment(order) || Number(order.telebirrAmount) > 0,
+  );
   const bankOrders = electronicOrders.filter(
     (order) => !isTelebirrPayment(order),
   );
@@ -230,8 +233,8 @@ export async function generateReport(
     (order) => getOrderBankTipCashDeduction(order) > 0,
   ).length;
   const netCashAmount = sumNetCashRevenueETB(filteredOrders);
-  const bankAmount = sumBankOrderRevenueETB(bankOrders);
-  const telebirrAmount = sumBankOrderRevenueETB(telebirrOrders);
+  const telebirrAmount = sumTelebirrRevenueETB(electronicOrders);
+  const bankAmount = sumBankOrderRevenueETB(electronicOrders) - telebirrAmount;
   const creditAmount = calculateTotalSales(creditOrders);
   const totalAmount = totalSales || 1;
 

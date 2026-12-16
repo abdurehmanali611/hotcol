@@ -8,6 +8,8 @@ export type OrderPaymentChannel = {
   order: Order;
   withBank: boolean;
   telebirr?: boolean;
+  /** Telebirr part of a line paid partly by bank, partly by Telebirr. */
+  telebirrAmount?: number;
   bankTransferAmount?: number;
   bankTipCashDeduction?: number;
 };
@@ -369,15 +371,6 @@ export function buildAmountTablePaymentPlan(
   enteredAmount: number,
   primaryChannel: PrimaryAmountChannel,
 ): AmountTablePaymentPlan {
-  // Telebirr settles exactly like a bank transfer; only the recorded method differs.
-  if (primaryChannel === "telebirr") {
-    const plan = buildAmountTablePaymentPlan(completedOrders, enteredAmount, "bank");
-    return {
-      ...plan,
-      bankChannels: plan.bankChannels.map((c) => ({ ...c, telebirr: true })),
-    };
-  }
-
   if (completedOrders.length === 1) {
     const total = cafeOrderLineTotalETB(completedOrders[0]);
     const requestedPrimary = roundMoney(
@@ -402,4 +395,82 @@ export function buildAmountTablePaymentPlan(
     return buildCashFirstAmountPlan(completedOrders, enteredAmount);
   }
   return buildBankFirstAmountPlan(completedOrders, enteredAmount);
+}
+
+export type SplitMode = "cash_bank" | "cash_telebirr" | "bank_telebirr";
+
+/** The cashier enters the `entered` amount; `auto` receives the remainder. */
+export const SPLIT_MODES: Record<
+  SplitMode,
+  { label: string; entered: PrimaryAmountChannel; auto: PrimaryAmountChannel }
+> = {
+  cash_bank: { label: "Cash and Bank", entered: "cash", auto: "bank" },
+  cash_telebirr: { label: "Cash and Telebirr", entered: "cash", auto: "telebirr" },
+  bank_telebirr: { label: "Bank and Telebirr", entered: "bank", auto: "telebirr" },
+};
+
+export type SplitPaymentPlan = {
+  channels: OrderPaymentChannel[];
+  enteredAmount: number;
+  autoAmount: number;
+};
+
+/** Fill lines with bank money in order; at most one line is shared with Telebirr. */
+function buildBankTelebirrChannels(
+  orders: Order[],
+  bankAmount: number,
+): OrderPaymentChannel[] {
+  let bankLeft = bankAmount;
+  return [...orders]
+    .sort((a, b) => a.id - b.id)
+    .map((order) => {
+      const total = roundMoney(cafeOrderLineTotalETB(order));
+      const fromBank = roundMoney(Math.max(0, Math.min(bankLeft, total)));
+      bankLeft = roundMoney(bankLeft - fromBank);
+      const telebirr = fromBank < 0.001;
+      const shared = !telebirr && total - fromBank > 0.001;
+      return {
+        order,
+        withBank: true,
+        telebirr,
+        ...(shared ? { telebirrAmount: roundMoney(total - fromBank) } : {}),
+        bankTransferAmount: total,
+        bankTipCashDeduction: 0,
+      };
+    });
+}
+
+export function buildSplitPaymentPlan(
+  orders: Order[],
+  amount: number,
+  mode: SplitMode,
+): SplitPaymentPlan {
+  const total = roundMoney(
+    orders.reduce((sum, order) => sum + cafeOrderLineTotalETB(order), 0),
+  );
+  const enteredAmount = roundMoney(Math.max(0, Math.min(amount, total)));
+  const autoAmount = roundMoney(total - enteredAmount);
+
+  if (mode === "bank_telebirr") {
+    return {
+      channels: buildBankTelebirrChannels(orders, enteredAmount),
+      enteredAmount,
+      autoAmount,
+    };
+  }
+
+  const plan = buildAmountTablePaymentPlan(orders, enteredAmount, "cash");
+  const channels = [...plan.cashChannels, ...plan.bankChannels].map((c) =>
+    c.withBank
+      ? {
+          ...c,
+          telebirr: mode === "cash_telebirr",
+          // Always explicit, so a correction never keeps an older split's figures.
+          bankTransferAmount:
+            c.bankTransferAmount ?? cafeOrderLineTotalETB(c.order),
+          bankTipCashDeduction: c.bankTipCashDeduction ?? 0,
+        }
+      : c,
+  );
+  return { channels, enteredAmount, autoAmount };
 }

@@ -66,7 +66,9 @@ import {
   distributeBankTransferAcrossOrders,
 } from "@/lib/cafeBankPayment";
 import {
-  buildAmountTablePaymentPlan,
+  buildSplitPaymentPlan,
+  SPLIT_MODES,
+  type SplitMode,
   PAY_METHOD_LABEL,
   type PrimaryAmountChannel,
 } from "@/lib/cafeAmountPayment";
@@ -154,7 +156,7 @@ function orderMatchesPaymentFilter(
   filter: PaymentTypeFilter,
 ): boolean {
   if (filter === "all") return true;
-  return getPaymentMethod(order) === PAY_METHOD_LABEL[filter];
+  return getPaymentMethod(order).includes(PAY_METHOD_LABEL[filter]);
 }
 
 function filterBatchByPaymentType(
@@ -533,8 +535,7 @@ export function CafeCashierPaymentTypePanel({
   const [pendingChange, setPendingChange] = useState<PendingChange>(null);
   const [bankTransferInput, setBankTransferInput] = useState("");
   const [amountSplitOpen, setAmountSplitOpen] = useState(false);
-  const [splitPrimaryChannel, setSplitPrimaryChannel] =
-    useState<PrimaryAmountChannel>("cash");
+  const [splitMode, setSplitMode] = useState<SplitMode>("cash_bank");
   const [splitAmountInput, setSplitAmountInput] = useState("");
   const [saving, setSaving] = useState(false);
 
@@ -577,10 +578,11 @@ export function CafeCashierPaymentTypePanel({
     () => ({
       all: paidOrders.length,
       cash: paidOrders.filter((order) => isCashPayment(order)).length,
-      bank: paidOrders.filter((order) => getPaymentMethod(order) === "Bank")
-        .length,
+      bank: paidOrders.filter((order) =>
+        getPaymentMethod(order).includes("Bank"),
+      ).length,
       telebirr: paidOrders.filter(
-        (order) => getPaymentMethod(order) === "Telebirr",
+        (order) => getPaymentMethod(order).includes("Telebirr"),
       ).length,
     }),
     [paidOrders],
@@ -795,7 +797,7 @@ export function CafeCashierPaymentTypePanel({
 
   const openAmountSplit = () => {
     if (selectedOrdersForSplit.length === 0) return;
-    setSplitPrimaryChannel("cash");
+    setSplitMode("cash_bank");
     setSplitAmountInput("");
     setAmountSplitOpen(true);
   };
@@ -819,38 +821,28 @@ export function CafeCashierPaymentTypePanel({
       return;
     }
 
-    const plan = buildAmountTablePaymentPlan(
-      splitOrders,
-      amount,
-      splitPrimaryChannel,
-    );
-    const channels = [...plan.cashChannels, ...plan.bankChannels];
-    if (channels.length === 0) {
-      toast.error("Could not build a cash and bank split for this selection");
-      return;
-    }
+    const plan = buildSplitPaymentPlan(splitOrders, amount, splitMode);
 
     setSaving(true);
     try {
-      for (const channel of channels) {
+      for (const channel of plan.channels) {
         const payWithBank = channel.withBank === true;
         await updateOrderPayment(channel.order.id, "Paid", payWithBank, {
           silent: true,
           telebirr: channel.telebirr === true,
-          bankTransferAmount:
-            payWithBank && channel.bankTransferAmount != null
-              ? channel.bankTransferAmount
-              : null,
-          bankTipCashDeduction:
-            payWithBank && channel.bankTipCashDeduction != null
-              ? channel.bankTipCashDeduction
-              : null,
+          telebirrAmount: channel.telebirrAmount,
+          bankTransferAmount: payWithBank
+            ? (channel.bankTransferAmount ?? null)
+            : null,
+          bankTipCashDeduction: payWithBank
+            ? (channel.bankTipCashDeduction ?? null)
+            : null,
         });
       }
       await onRefresh();
       setSelectedIds(new Set());
       toast.success(
-        `Updated ${splitOrders.length} order${splitOrders.length === 1 ? "" : "s"} — cash ${plan.requestedCash.toFixed(2)} ETB, ${splitPrimaryChannel === "telebirr" ? "Telebirr" : "bank"} ${plan.requestedBank.toFixed(2)} ETB`,
+        `Updated ${splitOrders.length} order${splitOrders.length === 1 ? "" : "s"} — ${PAY_METHOD_LABEL[SPLIT_MODES[splitMode].entered]} ${plan.enteredAmount.toFixed(2)} ETB, ${PAY_METHOD_LABEL[SPLIT_MODES[splitMode].auto]} ${plan.autoAmount.toFixed(2)} ETB`,
       );
       setAmountSplitOpen(false);
       setSplitAmountInput("");
@@ -858,7 +850,7 @@ export function CafeCashierPaymentTypePanel({
       const message =
         error instanceof Error
           ? error.message
-          : "Failed to apply cash and bank split";
+          : "Failed to apply the split payment";
       toast.error(message);
     } finally {
       setSaving(false);
@@ -896,7 +888,7 @@ export function CafeCashierPaymentTypePanel({
               <p className="max-w-2xl text-sm leading-relaxed text-muted-foreground">
                 Review today&apos;s paid orders, filter by channel, and correct
                 cash, bank or Telebirr entries — per line, all to one channel, or split
-                selected lines by amount (cash + bank).
+                selected lines by amount between two methods.
               </p>
             </div>
             <Badge
@@ -953,7 +945,7 @@ export function CafeCashierPaymentTypePanel({
                   className="gap-1.5 border-violet-200/80 bg-violet-50/50 text-violet-900 hover:bg-violet-50 dark:border-violet-900 dark:bg-violet-950/30 dark:text-violet-100 dark:hover:bg-violet-950/50"
                 >
                   <Wallet className="h-4 w-4" />
-                  Split cash + bank
+                  Split payment
                 </Button>
                 <Button
                   type="button"
@@ -1033,7 +1025,7 @@ export function CafeCashierPaymentTypePanel({
                 order{selectedOrders.length === 1 ? "" : "s"} selected
                 {canSplitByAmount ? (
                   <span className="mt-0.5 block text-xs font-normal text-muted-foreground">
-                    Use Split cash + bank for mixed payment, or change all
+                    Use Split payment for mixed payment, or change all
                     selected lines to one channel.
                   </span>
                 ) : null}
@@ -1256,11 +1248,11 @@ export function CafeCashierPaymentTypePanel({
             setSplitAmountInput("");
           }
         }}
-        title="Split cash + bank"
+        title="Split payment"
         description={`Reassign payment types for ${selectedSplitLabel || "the selected orders"}. Enter what the customer paid on one channel; the other is calculated automatically.`}
         orders={selectedOrdersForSplit}
-        primaryChannel={splitPrimaryChannel}
-        onPrimaryChannelChange={setSplitPrimaryChannel}
+        splitMode={splitMode}
+        onSplitModeChange={setSplitMode}
         amountInput={splitAmountInput}
         onAmountInputChange={setSplitAmountInput}
         saving={saving}

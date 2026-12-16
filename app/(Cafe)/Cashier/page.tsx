@@ -242,6 +242,7 @@ function CashierContent() {
       bankTransferAmount?: number;
       bankTipCashDeduction?: number;
       telebirr?: boolean;
+      telebirrAmount?: number;
       silent?: boolean;
     },
   ) => {
@@ -251,10 +252,12 @@ function CashierContent() {
         bankTransferAmount?: number | null;
         bankTipCashDeduction?: number | null;
         telebirr?: boolean;
+        telebirrAmount?: number;
       } = { silent: options?.silent ?? false };
 
       if (bank) {
         paymentOptions.telebirr = options?.telebirr === true;
+        paymentOptions.telebirrAmount = options?.telebirrAmount;
         if (options?.bankTransferAmount != null) {
           paymentOptions.bankTransferAmount = options.bankTransferAmount;
         }

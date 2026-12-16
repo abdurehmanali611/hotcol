@@ -88,6 +88,18 @@ export function sumBankOrderRevenueETB(orders: Order[]): number {
     .reduce((sum, order) => sum + getOrderBankTransferAmount(order), 0);
 }
 
+/** Telebirr money within the non-cash total: whole lines plus shared-line parts. */
+export function sumTelebirrRevenueETB(orders: Order[]): number {
+  return orders.filter(isBankPayment).reduce(
+    (sum, order) =>
+      sum +
+      (order.telebirr === true
+        ? getOrderBankTransferAmount(order)
+        : Number(order.telebirrAmount) || 0),
+    0,
+  );
+}
+
 export function sumBankTipCashDeductionsETB(orders: Order[]): number {
   return orders
     .filter(isBankPayment)

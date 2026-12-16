@@ -74,7 +74,9 @@ import {
   tableCaptionForNo,
 } from "@/lib/cafeTableOrder";
 import {
-  buildAmountTablePaymentPlan,
+  buildSplitPaymentPlan,
+  SPLIT_MODES,
+  type SplitMode,
   PAY_METHOD_LABEL,
   type OrderPaymentChannel,
   type PrimaryAmountChannel,
@@ -112,6 +114,7 @@ interface PaymentProps {
       bankTransferAmount?: number;
       bankTipCashDeduction?: number;
       telebirr?: boolean;
+      telebirrAmount?: number;
       silent?: boolean;
     },
   ) => Promise<any>;
@@ -172,7 +175,7 @@ export default function PaymentComponent({
     Record<
       number,
       {
-        primaryChannel: PrimaryAmountChannel;
+        splitMode: SplitMode;
         amount: string;
       }
     >
@@ -182,8 +185,8 @@ export default function PaymentComponent({
   >(null);
   const [activePaymentSeatByPhysical, setActivePaymentSeatByPhysical] =
     useState<Record<number, number>>({});
-  const tableAmountPrimaryChannelRef = useRef<
-    Record<number, PrimaryAmountChannel>
+  const tableSplitModeRef = useRef<
+    Record<number, SplitMode>
   >({});
 
   const isKitchenReadyForPayment = useCallback(
@@ -483,7 +486,7 @@ export default function PaymentComponent({
 
   const getTableAmountFormState = (tableNo: number) =>
     tableAmountForm[tableNo] ?? {
-      primaryChannel: "cash" as const,
+      splitMode: "cash_bank" as const,
       amount: "",
     };
 
@@ -534,6 +537,7 @@ export default function PaymentComponent({
         order,
         withBank,
         telebirr,
+        telebirrAmount,
         bankTransferAmount,
         bankTipCashDeduction,
       } = channel;
@@ -548,6 +552,7 @@ export default function PaymentComponent({
           ...(payWithBank
             ? {
                 telebirr: telebirr === true,
+                telebirrAmount,
                 ...(bankTransferAmount != null
                   ? { bankTransferAmount }
                   : {}),
@@ -564,6 +569,7 @@ export default function PaymentComponent({
         payment: "Paid",
         withBank: payWithBank,
         telebirr: payWithBank && telebirr === true,
+        telebirrAmount,
       });
     }
 
@@ -586,7 +592,7 @@ export default function PaymentComponent({
   const handleAmountPaymentForTable = async (
     tableNo: number,
     submitSnapshot?: {
-      primaryChannel: PrimaryAmountChannel;
+      splitMode: SplitMode;
       amount: string;
     },
   ) => {
@@ -606,10 +612,10 @@ export default function PaymentComponent({
       isReadyForPayment(order),
     );
     const form = getTableAmountFormState(tableNo);
-    const primaryChannel =
-      submitSnapshot?.primaryChannel ??
-      tableAmountPrimaryChannelRef.current[tableNo] ??
-      form.primaryChannel;
+    const splitMode =
+      submitSnapshot?.splitMode ??
+      tableSplitModeRef.current[tableNo] ??
+      form.splitMode;
     const amountInput = submitSnapshot?.amount ?? form.amount;
     const amount = Number(amountInput.replace(/,/g, "").trim());
     const tableTotal = calculateTableTotal(completedOrders);
@@ -630,24 +636,19 @@ export default function PaymentComponent({
         return;
       }
 
-      const plan = buildAmountTablePaymentPlan(
-        completedOrders,
-        amount,
-        primaryChannel,
-      );
-
-      const cashBankChannels = [...plan.cashChannels, ...plan.bankChannels];
-      if (cashBankChannels.length > 0) {
-        await settleOrdersWithChannels(cashBankChannels);
+      const plan = buildSplitPaymentPlan(completedOrders, amount, splitMode);
+      if (plan.channels.length > 0) {
+        await settleOrdersWithChannels(plan.channels);
       }
 
       setTableAmountForm((prev) => ({
         ...prev,
-        [tableNo]: { primaryChannel, amount: "" },
+        [tableNo]: { splitMode, amount: "" },
       }));
 
+      const { entered, auto } = SPLIT_MODES[splitMode];
       toast.success(
-        `Table settled — cash ${plan.requestedCash.toFixed(2)} ETB, ${primaryChannel === "telebirr" ? "Telebirr" : "bank"} ${plan.requestedBank.toFixed(2)} ETB`,
+        `Table settled — ${PAY_METHOD_LABEL[entered]} ${plan.enteredAmount.toFixed(2)} ETB, ${PAY_METHOD_LABEL[auto]} ${plan.autoAmount.toFixed(2)} ETB`,
       );
 
       await onRefresh();
@@ -1607,18 +1608,18 @@ export default function PaymentComponent({
                         [tableNoNum]: mode,
                       }))
                     }
-                    primaryChannel={tableAmountFormState.primaryChannel}
-                    onPrimaryChannelChange={(primaryChannel) => {
-                      tableAmountPrimaryChannelRef.current[tableNoNum] =
-                        primaryChannel;
+                    splitMode={tableAmountFormState.splitMode}
+                    onSplitModeChange={(splitMode) => {
+                      tableSplitModeRef.current[tableNoNum] =
+                        splitMode;
                       setTableAmountForm((prev) => ({
                         ...prev,
                         [tableNoNum]: {
                           ...(prev[tableNoNum] ?? {
-                            primaryChannel: "cash" as const,
+                            splitMode: "cash_bank" as const,
                             amount: "",
                           }),
-                          primaryChannel,
+                          splitMode,
                         },
                       }));
                     }}
@@ -1628,7 +1629,7 @@ export default function PaymentComponent({
                         ...prev,
                         [tableNoNum]: {
                           ...(prev[tableNoNum] ?? {
-                            primaryChannel: "cash" as const,
+                            splitMode: "cash_bank" as const,
                             amount: "",
                           }),
                           amount,
@@ -1638,9 +1639,9 @@ export default function PaymentComponent({
                     processing={processingAmountTable === tableNoNum}
                     onSubmitAmountPayment={() =>
                       void handleAmountPaymentForTable(tableNoNum, {
-                        primaryChannel:
-                          tableAmountPrimaryChannelRef.current[tableNoNum] ??
-                          tableAmountFormState.primaryChannel,
+                        splitMode:
+                          tableSplitModeRef.current[tableNoNum] ??
+                          tableAmountFormState.splitMode,
                         amount: tableAmountFormState.amount,
                       })
                     }
