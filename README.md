@@ -32,4 +32,4 @@ Runs ESLint, Next.js production build, and `prisma generate` in BackEnd.
 | `npm run db:push --prefix BackEnd` | Push schema (dev only) |
 | `npm run db:studio --prefix BackEnd` | Prisma Studio |
 
-Apex dashboard API and UI live in separate repos (`hotcol`, `GraphQl-BackEnd`).
+This `BackEnd/` folder is the shared GraphQL API for hotcol-user, hotcol (Apex), hotcol-waiter, hotcol-room, hotcol-ats, hotcol-emp, and hotcol-owner. Production URL: `https://hotcol-backend.vercel.app/graphql`.
