@@ -1,7 +1,7 @@
 "use client";
 
 import { formatCreditCycle } from "@/lib/creditCycleLabel";
-import { APEX_SOLUTION, HOTCOL_SYSTEM } from "@/constants/branding";
+import { APEX_SOLUTION, ATRIO_SYSTEM } from "@/constants/branding";
 
 export type CorporateMealAgreementProps = {
   propertyName: string;
@@ -247,15 +247,15 @@ function CopyBrandingStrip({ copyLabel }: { copyLabel: string }) {
           <div className="flex shrink-0 items-center gap-1">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src={HOTCOL_SYSTEM.logoPath}
-              alt={HOTCOL_SYSTEM.name}
-              className="h-3.5 w-3.5 shrink-0 rounded object-cover print:h-3 print:w-3"
+              src={ATRIO_SYSTEM.logoPath}
+              alt={ATRIO_SYSTEM.name}
+              className="h-3.5 w-3.5 shrink-0 rounded object-contain print:h-3 print:w-3"
             />
             <div className="text-right text-[5.5px] leading-snug text-zinc-400 print:text-[6px]">
               <p>
                 Powered by{" "}
                 <span className="font-medium text-zinc-200">
-                  {HOTCOL_SYSTEM.name}
+                  {ATRIO_SYSTEM.name}
                 </span>
               </p>
               <p className="mt-px">Corporate credit &amp; meal agreements</p>

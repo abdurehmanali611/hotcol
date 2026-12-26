@@ -26,8 +26,8 @@ function check(label, path, regex) {
 }
 
 check(
-  "hotcol",
-  "c:/Users/abdur/Documents/Projects/hotcol/GraphQl-BackEnd/typeDefs.js",
+  "atrio",
+  "c:/Users/abdur/Documents/Projects/atrio/GraphQl-BackEnd/typeDefs.js",
   /export const typeDefs = gql`([\s\S]*?)`;/,
 );
 check(
@@ -48,7 +48,7 @@ check(
 
 // Flag any remaining Prisma-style /// inside likely SDL files
 for (const p of [
-  "c:/Users/abdur/Documents/Projects/hotcol/GraphQl-BackEnd/typeDefs.js",
+  "c:/Users/abdur/Documents/Projects/atrio/GraphQl-BackEnd/typeDefs.js",
   "c:/Users/abdur/Documents/Projects/hotcol-user/BackEnd/waiterOrderingGraphql.js",
   "c:/Users/abdur/Documents/Projects/hotcol-user/BackEnd/lodgingGraphql.js",
   "c:/Users/abdur/Documents/Projects/hotcol-user/BackEnd/hrGraphql.js",

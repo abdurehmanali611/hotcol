@@ -82,7 +82,7 @@ function tableLabel(ticket) {
 
 function propertyName(ticket) {
   return (
-    String(ticket.propertyName || ticket.hotelName || "").trim() || "HostPilot"
+    String(ticket.propertyName || ticket.hotelName || "").trim() || "Atrio"
   );
 }
 
@@ -207,7 +207,7 @@ async function resolvePrinterName(requested = "") {
 
 async function printRaw(buffer, requestedName = "") {
   const name = await resolvePrinterName(requestedName);
-  const dir = await mkdtemp(join(tmpdir(), "hotcol-pos-"));
+  const dir = await mkdtemp(join(tmpdir(), "atrio-pos-"));
   const file = join(dir, "ticket.bin");
   await writeFile(file, buffer);
   try {
@@ -255,7 +255,7 @@ const server = createServer(async (req, res) => {
   if (req.method === "GET" && (url.pathname === "/" || url.pathname === "/print")) {
     send(res, url.pathname === "/print" ? 405 : 200, {
       ok: url.pathname === "/",
-      service: "hotcol-pos-agent",
+      service: "atrio-pos-agent",
       printer: PRINTER_NAME || "auto (thermal only — not OneNote/PDF)",
       endpoints: {
         health: "GET /health",
@@ -313,6 +313,6 @@ const server = createServer(async (req, res) => {
 });
 
 server.listen(PORT, "127.0.0.1", () => {
-  console.log(`[hotcol-pos-agent] listening on http://127.0.0.1:${PORT}`);
-  if (PRINTER_NAME) console.log(`[hotcol-pos-agent] printer: ${PRINTER_NAME}`);
+  console.log(`[atrio-pos-agent] listening on http://127.0.0.1:${PORT}`);
+  if (PRINTER_NAME) console.log(`[atrio-pos-agent] printer: ${PRINTER_NAME}`);
 });

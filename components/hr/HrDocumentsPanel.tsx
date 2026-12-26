@@ -177,7 +177,7 @@ export function HrDocumentsPanel({
             return;
           }
           const uploaded = await uploadFileToCloudinary(file, {
-            folder: "hotcol-hr-library",
+            folder: "atrio-hr-library",
           });
           fileMeta = {
             fileSecureUrl: uploaded.secureUrl,
@@ -192,7 +192,7 @@ export function HrDocumentsPanel({
             return;
           }
           const secureUrl = await uploadImageToCloudinary(file, {
-            folder: "hotcol-hr-library",
+            folder: "atrio-hr-library",
           });
           const ext = fileExtension(file.name) || "jpg";
           fileMeta = {

@@ -26,7 +26,7 @@ export const FEEDBACK_IMAGE_UPLOAD_OPTIONS: CloudinaryUploadWidgetOptions = {
   multiple: false,
   maxFiles: 1,
   clientAllowedFormats: ["png", "jpeg", "jpg", "webp", "jfif"],
-  folder: "hotcol-feedback",
+  folder: "atrio-feedback",
 };
 
 const CLOUDINARY_CLOUD_NAME = process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME ?? "";

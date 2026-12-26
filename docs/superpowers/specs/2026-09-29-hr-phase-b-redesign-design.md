@@ -1,11 +1,11 @@
-# HotCol HR Phase B — Redesign Lock
+# Atrio HR Phase B — Redesign Lock
 
 **Date:** 2026-09-29  
 **Updated:** 2026-09-29 (ATS TIN routes; role OTPs in Manager HR; Candidate display name)  
 **Status:** Locked for review (implementation starts only when product owner says go)  
-**Supersedes (Phase B backlog shape):** Part 2 of `docs/superpowers/plans/2026-09-25-hotcol-hr-ess-implementation.md` where this note conflicts  
-**Parent:** `docs/superpowers/specs/2026-09-25-hotcol-hr-ess-design.md` (Phase A complete)  
-**Repos:** `hotcol-user` (Manager ATS OTP settings + hire handoff), `hotcol-ats` (public Candidate + OTP-gated Admin pipeline), `hotcol` (Apex); `hotcol-emp` only where ESS surfaces apply  
+**Supersedes (Phase B backlog shape):** Part 2 of `docs/superpowers/plans/2026-09-25-atrio-hr-ess-implementation.md` where this note conflicts  
+**Parent:** `docs/superpowers/specs/2026-09-25-atrio-hr-ess-design.md` (Phase A complete)  
+**Repos:** `hotcol-user` (Manager ATS OTP settings + hire handoff), `hotcol-ats` (public Candidate + OTP-gated Admin pipeline), `atrio` (Apex); `hotcol-emp` only where ESS surfaces apply  
 
 ---
 
@@ -13,7 +13,7 @@
 
 Ship Phase B as short slices that deepen payroll, roster, hire lifecycle, **ATS recruiting**, and Finance handoff — without building unused PRD weight (full document vault, premature GL post).
 
-Global Phase A constraints still apply: HR Manager label, notifications-only, OTP rules, module-gated Finance, emp least privilege, HotCol UI polish.
+Global Phase A constraints still apply: HR Manager label, notifications-only, OTP rules, module-gated Finance, emp least privilege, Atrio UI polish.
 
 ---
 
@@ -116,7 +116,7 @@ SaaS: one ATS deploy; tenant isolation by **TIN**. Jobs and applications are alw
 - Candidate sees **open** vacancies only; unknown/inactive TIN → empty or soft not-found (limit enumeration).
 - Apply: name, phone, email, CV, optional note. No candidate account in v1.
 
-#### Admin access — role OTPs (not HotCol staff password inside ATS)
+#### Admin access — role OTPs (not Atrio staff password inside ATS)
 
 Weak “one shared PIN for everyone” is rejected. Instead:
 
@@ -137,10 +137,10 @@ Do **not** expose “set ATS OTP” on an unauthenticated `hotcol-ats` URL.
 
 | Item | Detail |
 |------|--------|
-| Storage | Same Cloudinary cloud as HotCol |
+| Storage | Same Cloudinary cloud as Atrio |
 | Image preset | `NEXT_PUBLIC_CLOUDINARY_PRESET_NAME` → `…/image/upload` |
 | File/CV preset | `NEXT_PUBLIC_CLOUDINARY_FILE_PRESET_NAME` → `…/raw/upload` |
-| Helper | `hotcol-ats/lib/cloudinary.ts` — `uploadImageToCloudinary` + `uploadFileToCloudinary` |
+| Helper | `atrio-ats/lib/cloudinary.ts` — `uploadImageToCloudinary` + `uploadFileToCloudinary` |
 | Allowed CV types | PDF (required); DOC/DOCX optional |
 | Persist | `secureUrl`, `publicId`, bytes, format, original filename on the application |
 
@@ -153,7 +153,7 @@ Terminal: `rejected` \| `withdrawn`
 
 #### Data
 
-Shared MySQL with HotCol (`ats_*` models keyed by TIN / HotelName). GraphQL or ATS API on shared DB — no duplicate employee master.
+Shared MySQL with Atrio (`ats_*` models keyed by TIN / HotelName). GraphQL or ATS API on shared DB — no duplicate employee master.
 
 ### 2.7 Finance handoff (ex-F45–F46 / B9)
 
@@ -218,7 +218,7 @@ Salary history / advances / loans / bonuses (F28, F30–F32) remain desirable B 
 
 1. Product owner reviews this file.  
 2. On “go,” invoke writing-plans for the chosen first slice(s) — statutory bands and/or ATS — then implement.  
-3. Optionally patch Part 2 of `2026-09-25-hotcol-hr-ess-implementation.md` to point at this redesign lock.
+3. Optionally patch Part 2 of `2026-09-25-atrio-hr-ess-implementation.md` to point at this redesign lock.
 
 ---
 

@@ -106,7 +106,7 @@ import {
 } from "@/constants/hotelInventoryNav";
 import AdminInventory from "@/components/AdminInventory";
 import { StoreItemReceiptPrinting } from "@/components/hotel/StoreItemReceiptPrinting";
-import { HotcolNotificationCenter } from "@/components/notifications/HotcolNotificationCenter";
+import { AtrioNotificationCenter } from "@/components/notifications/AtrioNotificationCenter";
 import { TenantFeedbackCenter } from "@/components/feedback/TenantFeedbackCenter";
 import {
   SubscriptionAlertBanner,
@@ -329,7 +329,7 @@ function AdminDashboardContent() {
             setLoading(false);
             setRefreshing(false);
             if (isRefresh) {
-              window.dispatchEvent(new Event("hotcol-hr-refresh"));
+              window.dispatchEvent(new Event("atrio-hr-refresh"));
             }
           }
         }
@@ -892,7 +892,7 @@ function AdminDashboardContent() {
               <HrEmployeeChatCenter
                 enabled={tenantHasModule(tenantModules, "HR Module")}
               />
-              <HotcolNotificationCenter
+              <AtrioNotificationCenter
                 audience="cafe-admin"
                 includeHr={tenantHasModule(tenantModules, "HR Module")}
                 onNavigateHrSection={(section) => {

@@ -1,6 +1,6 @@
 import { jsPDF } from "jspdf";
 import type { HrPayslip } from "@/lib/api/hr";
-import { APEX_SOLUTION, HOTCOL_SYSTEM } from "@/constants/branding";
+import { APEX_SOLUTION, ATRIO_SYSTEM } from "@/constants/branding";
 import {
   formatPayrollWeeksLabel,
   payrollWeeksInRange,
@@ -138,10 +138,10 @@ export async function downloadPayslipPdf(
       : "");
   const month = slip.taxPeriod || slip.period?.monthName || "—";
 
-  const [companyLogoData, apexLogoData, hotcolLogoData] = await Promise.all([
+  const [companyLogoData, apexLogoData, atrioLogoData] = await Promise.all([
     org.logoUrl ? imageToDataUrl(org.logoUrl) : Promise.resolve(null),
     imageToDataUrl(APEX_SOLUTION.logoPath),
-    imageToDataUrl(HOTCOL_SYSTEM.logoPath),
+    imageToDataUrl(ATRIO_SYSTEM.logoPath),
   ]);
 
   const doc = new jsPDF({ unit: "mm", format: "a4" });
@@ -235,11 +235,11 @@ export async function downloadPayslipPdf(
     });
   }
 
-  // HostPilot chip (top-right under meta)
-  if (hotcolLogoData) {
+  // Atrio chip (top-right under meta)
+  if (atrioLogoData) {
     try {
       doc.addImage(
-        hotcolLogoData,
+        atrioLogoData,
         "JPEG",
         rightX - 22,
         headerTop + 25,
@@ -255,7 +255,7 @@ export async function downloadPayslipPdf(
   doc.setFont("helvetica", "bold");
   doc.setFontSize(7);
   doc.setTextColor(100, 116, 139);
-  doc.text(HOTCOL_SYSTEM.name, rightX, headerTop + 28.5, { align: "right" });
+  doc.text(ATRIO_SYSTEM.name, rightX, headerTop + 28.5, { align: "right" });
 
   y = Math.max(leftMetaY, headerTop + 32) + 3;
 
@@ -383,7 +383,7 @@ export async function downloadPayslipPdf(
   doc.text(`Net pay: ${money(slip.netPayETB)}`, margin + 4, y + 22);
   y += 32;
 
-  // —— Apex / HostPilot footer (store-receipt style) ——
+  // —— Apex / Atrio footer (store-receipt style) ——
   const footerH = 28;
   const footerY = Math.max(y + 4, pageH - margin - footerH);
 
@@ -425,15 +425,15 @@ export async function downloadPayslipPdf(
   doc.setFont("helvetica", "normal");
   doc.setFontSize(7.5);
   doc.setTextColor(71, 85, 105);
-  const powered = `Powered by ${HOTCOL_SYSTEM.name} · HR payroll`;
+  const powered = `Powered by ${ATRIO_SYSTEM.name} · HR payroll`;
   doc.text(powered, margin + contentW - 4, footerPad + 5, { align: "right" });
   doc.text(new Date().toLocaleString(), margin + contentW - 4, footerPad + 10, {
     align: "right",
   });
-  if (hotcolLogoData) {
+  if (atrioLogoData) {
     try {
       doc.addImage(
-        hotcolLogoData,
+        atrioLogoData,
         "JPEG",
         margin + contentW - 12,
         footerPad + 13,

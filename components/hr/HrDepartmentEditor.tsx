@@ -111,7 +111,7 @@ export function HrDepartmentEditor() {
           return next;
         });
         if (typeof window !== "undefined") {
-          window.dispatchEvent(new Event("hotcol-hr-departments"));
+          window.dispatchEvent(new Event("atrio-hr-departments"));
         }
       } catch (e) {
         if (gen === persistGen.current) {

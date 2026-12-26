@@ -19,7 +19,7 @@ export type SignupRegistrationReceipt = {
   savedAt: string;
 };
 
-const RECEIPT_KEY = "hotcol_signup_receipt";
+const RECEIPT_KEY = "atrio_signup_receipt";
 
 function normalizeStatus(raw: unknown): SignupRegistrationStatusValue {
   const status = String(raw || "").toLowerCase().trim();

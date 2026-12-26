@@ -4,7 +4,7 @@ export function inventoryNotificationSeenKey(
   audience: InventoryNotificationAudience,
   storeUserName?: string,
 ): string {
-  const base = `hotcol-inv-seen:${audience}`;
+  const base = `atrio-inv-seen:${audience}`;
   const user = storeUserName?.trim();
   return user ? `${base}:${user}` : base;
 }

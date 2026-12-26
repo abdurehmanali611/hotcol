@@ -84,7 +84,7 @@ import {
 import { HrApprovalsSidebarGroup } from "@/components/hr/HrApprovalsSidebarGroup";
 import { hrCapabilities } from "@/lib/hrCapabilities";
 import { readTenantModulesFromStorage } from "@/lib/tenantModules";
-import { HotcolNotificationCenter } from "@/components/notifications/HotcolNotificationCenter";
+import { AtrioNotificationCenter } from "@/components/notifications/AtrioNotificationCenter";
 import {
   fetchLodgingDashboardStats,
   type LodgingDashboardStats,
@@ -617,7 +617,7 @@ function ManagerContent() {
             setRefreshing(false);
             if (isRefresh) {
               setInventoryRefreshKey((n) => n + 1);
-              window.dispatchEvent(new Event("hotcol-hr-refresh"));
+              window.dispatchEvent(new Event("atrio-hr-refresh"));
             }
           }
         }
@@ -863,7 +863,7 @@ function ManagerContent() {
       "hr-otp-reset":
         "Approve or reject portal OTP reset requests. Approved codes stay Manager-only until first login.",
       "hr-ats-otp":
-        "Create or rotate ATS Admin unlock codes for HR and Manager. Staff use these codes in HostPilot ATS — actions are tracked by role.",
+        "Create or rotate ATS Admin unlock codes for HR and Manager. Staff use these codes in Atrio ATS — actions are tracked by role.",
       "hr-chat-control":
         "Block employee chat paths and audit message history (read-only). Live messaging stays on the header chat icon.",
       "hr-workflows":
@@ -901,9 +901,9 @@ function ManagerContent() {
       "lodging-voids":
         "Register cleaners and maintainers, allow Reception CM portal access, and void folio charges (Manager only).",
       "lodging-guest-complaints":
-        "Review and resolve guest complaints submitted from HostPilot Room.",
+        "Review and resolve guest complaints submitted from Atrio Room.",
       "lodging-guest-ratings":
-        "Read guest ratings submitted from HostPilot Room.",
+        "Read guest ratings submitted from Atrio Room.",
       "lodging-night-audit":
         "Close a from–to business day window and review the room report for that period.",
       "lodging-laundry-add":
@@ -2192,7 +2192,7 @@ function ManagerContent() {
             <HrEmployeeChatCenter
               enabled={tenantHasModule(tenantModules, "HR Module")}
             />
-            <HotcolNotificationCenter
+            <AtrioNotificationCenter
               audience="hotel-manager"
               includeHr={tenantHasModule(tenantModules, "HR Module")}
               onNavigateHrSection={(section) => {

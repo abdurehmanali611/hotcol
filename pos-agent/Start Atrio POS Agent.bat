@@ -1,6 +1,6 @@
 @echo off
 setlocal
-title HotCol POS Agent
+title Atrio POS Agent
 
 cd /d "%~dp0"
 
@@ -21,11 +21,11 @@ if not exist "server.mjs" (
   exit /b 1
 )
 
-echo Starting HotCol POS Agent...
+echo Starting Atrio POS Agent...
 echo Keep this window open while the cafe is running.
 echo.
 node "server.mjs"
 
 echo.
-echo HotCol POS Agent stopped.
+echo Atrio POS Agent stopped.
 pause

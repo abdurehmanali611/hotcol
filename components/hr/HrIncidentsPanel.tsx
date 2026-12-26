@@ -159,10 +159,10 @@ export function HrIncidentsPanel({
     };
     void load();
     const onChange = () => void load();
-    window.addEventListener("hotcol-hr-incident-types", onChange);
+    window.addEventListener("atrio-hr-incident-types", onChange);
     return () => {
       cancelled = true;
-      window.removeEventListener("hotcol-hr-incident-types", onChange);
+      window.removeEventListener("atrio-hr-incident-types", onChange);
     };
   }, []);
 

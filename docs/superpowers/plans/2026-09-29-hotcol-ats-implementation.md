@@ -1,10 +1,10 @@
-# HotCol ATS (Phase B) Implementation Plan
+# Atrio ATS (Phase B) Implementation Plan
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** Ship multi-tenant ATS: Manager sets role OTPs in `hotcol-user`; public apply at `hotcol-ats/(Candidate)/[tin]`; Admin pipeline behind role OTP session; offer accepted hands off to HR hire + OTP.
+**Goal:** Ship multi-tenant ATS: Manager sets role OTPs in `hotcol-user`; public apply at `atrio-ats/(Candidate)/[tin]`; Admin pipeline behind role OTP session; offer accepted hands off to HR hire + OTP.
 
-**Architecture:** Shared MySQL. Manager ATS OTP create/rotate GraphQL in `hotcol-user/BackEnd`. Candidate + Admin GraphQL in `hotcol-ats/BackEnd` (Apollo, default port **4006**). `hotcol-ats` Next frontend calls `NEXT_PUBLIC_ATS_GRAPHQL_URL` (fallback `NEXT_PUBLIC_GRAPHQL_URL`, default `http://localhost:4006/graphql`).
+**Architecture:** Shared MySQL. Manager ATS OTP create/rotate GraphQL in `hotcol-user/BackEnd`. Candidate + Admin GraphQL in `atrio-ats/BackEnd` (Apollo, default port **4006**). `hotcol-ats` Next frontend calls `NEXT_PUBLIC_ATS_GRAPHQL_URL` (fallback `NEXT_PUBLIC_GRAPHQL_URL`, default `http://localhost:4006/graphql`).
 
 **Tech Stack:** Next.js (`hotcol-user`, `hotcol-ats`), Prisma/MySQL, GraphQL, bcryptjs (reuse `hrPortalOtp` generators), Cloudinary raw upload for CVs.
 
@@ -33,10 +33,10 @@
 | `components/hr/HrAtsOtpPanel.tsx` | Manager UI: role radio, Get OTP, Save |
 | `app/(Hotel)/Manager/page.tsx` | Wire ATS OTP tab under HR |
 | `lib/api/ats.ts` | Client API helpers |
-| `hotcol-ats/app/(Candidate)/[tin]/…` | Public jobs + apply |
-| `hotcol-ats/app/(Admin)/…` | OTP gate + vacancies/pipeline |
-| `hotcol-ats/lib/atsSession.ts` | Client session helpers |
-| `hotcol-ats/lib/cloudinary.ts` | Already has file upload |
+| `atrio-ats/app/(Candidate)/[tin]/…` | Public jobs + apply |
+| `atrio-ats/app/(Admin)/…` | OTP gate + vacancies/pipeline |
+| `atrio-ats/lib/atsSession.ts` | Client session helpers |
+| `atrio-ats/lib/cloudinary.ts` | Already has file upload |
 
 ---
 

@@ -177,7 +177,7 @@ export function HrIncidentTypeEditor() {
           return next;
         });
         if (typeof window !== "undefined") {
-          window.dispatchEvent(new Event("hotcol-hr-incident-types"));
+          window.dispatchEvent(new Event("atrio-hr-incident-types"));
         }
       } catch (e) {
         if (gen === persistGen.current) {

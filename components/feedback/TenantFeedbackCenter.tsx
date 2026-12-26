@@ -255,7 +255,7 @@ export function TenantFeedbackCenter({ className }: { className?: string }) {
       for (let i = 0; i < toUpload.length; i++) {
         setUploadProgress(`Uploading ${i + 1}/${toUpload.length}…`);
         const url = await uploadImageFileToCloudinary(toUpload[i], {
-          folder: "hotcol-feedback",
+          folder: "atrio-feedback",
         });
         uploaded.push(url);
       }

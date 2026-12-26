@@ -87,7 +87,7 @@ export function LodgingGuestFeedbackPanel({
       <LodgingPanelShell>
         <LodgingSectionCard
           title="Guest ratings"
-          description="Read-only ratings submitted from HostPilot Room by in-house guests."
+          description="Read-only ratings submitted from Atrio Room by in-house guests."
           icon={<Star className="h-5 w-5" />}
           accent={LODGING_ACCENTS.amber}
         >
@@ -96,7 +96,7 @@ export function LodgingGuestFeedbackPanel({
           ) : ratings.length === 0 ? (
             <LodgingEmptyState
               title="No guest ratings yet"
-              description="Ratings from HostPilot Room will appear here when guests submit them."
+              description="Ratings from Atrio Room will appear here when guests submit them."
               icon={<Star className="h-6 w-6" />}
             />
           ) : (
@@ -157,7 +157,7 @@ export function LodgingGuestFeedbackPanel({
     <LodgingPanelShell>
       <LodgingSectionCard
         title="Guest complaints"
-        description="Feedback submitted from HostPilot Room. Acknowledge or resolve open complaints."
+        description="Feedback submitted from Atrio Room. Acknowledge or resolve open complaints."
         icon={<MessageSquareWarning className="h-5 w-5" />}
         accent={LODGING_ACCENTS.rose}
         actions={
@@ -187,7 +187,7 @@ export function LodgingGuestFeedbackPanel({
         ) : visible.length === 0 ? (
           <LodgingEmptyState
             title="No complaints in this filter"
-            description="Try another status, or wait for new guest feedback from HostPilot Room."
+            description="Try another status, or wait for new guest feedback from Atrio Room."
             icon={<MessageSquareWarning className="h-6 w-6" />}
           />
         ) : (

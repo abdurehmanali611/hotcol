@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="Atrio icon">
+  <defs>
+    <linearGradient id="bg" x1="20" y1="12" x2="236" y2="244" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFF9F2"/>
+      <stop offset="1" stop-color="#F0E2D0"/>
+    </linearGradient>
+    <linearGradient id="ink" x1="60" y1="40" x2="196" y2="216" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#2B2118"/>
+      <stop offset="1" stop-color="#1A140F"/>
+    </linearGradient>
+    <linearGradient id="clay" x1="90" y1="70" x2="170" y2="190" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#E39A62"/>
+      <stop offset="1" stop-color="#C4653A"/>
+    </linearGradient>
+  </defs>
+  <rect width="256" height="256" rx="58" fill="url(#bg)"/>
+  <path d="M72 168c0-50 30-90 56-108 26 18 56 58 56 108" fill="none" stroke="url(#ink)" stroke-width="16" stroke-linecap="round"/>
+  <path d="M98 168c0-30 16-54 30-66 14 12 30 36 30 66" fill="none" stroke="url(#clay)" stroke-width="14" stroke-linecap="round"/>
+  <circle cx="128" cy="138" r="11" fill="#C4653A"/>
+  <path d="M64 186h128" stroke="url(#ink)" stroke-width="12" stroke-linecap="round"/>
+</svg>

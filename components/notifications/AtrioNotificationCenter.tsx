@@ -151,7 +151,7 @@ function ItemIcon({
   return <Package className={className} />;
 }
 
-export type HotcolNotificationCenterProps = {
+export type AtrioNotificationCenterProps = {
   audience: InventoryNotificationAudience;
   hotelLodging?: boolean;
   storeUserName?: string;
@@ -162,7 +162,7 @@ export type HotcolNotificationCenterProps = {
   className?: string;
 } & InventoryNotificationInput;
 
-export function HotcolNotificationCenter(props: HotcolNotificationCenterProps) {
+export function AtrioNotificationCenter(props: AtrioNotificationCenterProps) {
   const {
     audience,
     hotelLodging,

@@ -287,7 +287,7 @@ function RoomFields({
                 ? "Shown in the room directory."
                 : "Optional. Appears in the directory."
             }
-            uploadFolder="hotcol-lodging-rooms"
+            uploadFolder="atrio-lodging-rooms"
           />
           <div className="space-y-1.5 min-w-0">
             <Label htmlFor={`${idPrefix}-notes`}>Notes</Label>

@@ -1,5 +1,5 @@
 import { jsPDF } from "jspdf";
-import { APEX_SOLUTION, HOTCOL_SYSTEM } from "@/constants/branding";
+import { APEX_SOLUTION, ATRIO_SYSTEM } from "@/constants/branding";
 import { LODGING_ROOM_STATUS_LABELS } from "@/constants/lodgingRooms";
 
 export type LodgingNightAuditOrgBrand = {
@@ -175,7 +175,7 @@ function drawPageChrome(
   margin: number,
   companyName: string,
   pageLabel: string,
-  logos?: { hotcol: string | null; apex: string | null },
+  logos?: { atrio: string | null; apex: string | null },
 ) {
   doc.setFillColor(245, 158, 11);
   doc.rect(0, 0, pageW, TOP_BAR_H, "F");
@@ -186,7 +186,7 @@ function drawPageChrome(
   doc.line(margin, footerTop, pageW - margin, footerTop);
 
   const baseline = pageH - 4.0;
-  const hotcolSize = 5.2;
+  const atrioSize = 5.2;
   const apexH = 5.2;
   const apexW = 20.8;
   const gap = 2.2;
@@ -196,17 +196,17 @@ function drawPageChrome(
   doc.setTextColor(100, 116, 139);
   doc.text(companyName, margin, baseline);
 
-  const brandText = `${HOTCOL_SYSTEM.name}  |  Powered by ${APEX_SOLUTION.name}`;
+  const brandText = `${ATRIO_SYSTEM.name}  |  Powered by ${APEX_SOLUTION.name}`;
   const brandW = doc.getTextWidth(brandText);
-  const clusterW = hotcolSize + gap + brandW + gap + apexW;
+  const clusterW = atrioSize + gap + brandW + gap + apexW;
   const clusterX = (pageW - clusterW) / 2;
   const logoY = baseline - 3.9;
 
-  tryAddImage(doc, logos?.hotcol ?? null, clusterX, logoY, hotcolSize, hotcolSize);
+  tryAddImage(doc, logos?.atrio ?? null, clusterX, logoY, atrioSize, atrioSize);
   doc.setTextColor(100, 116, 139);
-  doc.text(brandText, clusterX + hotcolSize + gap, baseline);
+  doc.text(brandText, clusterX + atrioSize + gap, baseline);
 
-  const apexX = clusterX + hotcolSize + gap + brandW + gap;
+  const apexX = clusterX + atrioSize + gap + brandW + gap;
   doc.setFillColor(15, 23, 42);
   doc.roundedRect(apexX - 1.2, logoY - 1.0, apexW + 2.4, apexH + 2.0, 0.8, 0.8, "F");
   tryAddImage(doc, logos?.apex ?? null, apexX, logoY, apexW, apexH);
@@ -410,10 +410,10 @@ export async function downloadLodgingNightAuditPdf(input: {
     summary.receptionistName ||
     "—";
 
-  const [companyLogoData, apexLogoData, hotcolLogoData] = await Promise.all([
+  const [companyLogoData, apexLogoData, atrioLogoData] = await Promise.all([
     org.logoUrl ? imageToDataUrl(org.logoUrl) : Promise.resolve(null),
     imageToDataUrl(APEX_SOLUTION.logoPath),
-    imageToDataUrl(HOTCOL_SYSTEM.logoPath),
+    imageToDataUrl(ATRIO_SYSTEM.logoPath),
   ]);
 
   const doc = new jsPDF({ unit: "mm", format: "a4", orientation: "landscape" });
@@ -430,7 +430,7 @@ export async function downloadLodgingNightAuditPdf(input: {
       margin,
       companyName,
       `Page ${doc.getNumberOfPages()}`,
-      { hotcol: hotcolLogoData, apex: apexLogoData },
+      { atrio: atrioLogoData, apex: apexLogoData },
     );
   };
 

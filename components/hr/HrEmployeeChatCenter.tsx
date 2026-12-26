@@ -282,7 +282,7 @@ export function HrEmployeeChatCenter({ enabled }: { enabled: boolean }) {
       for (let i = 0; i < toUpload.length; i++) {
         setUploadProgress(`Uploading ${i + 1}/${toUpload.length}…`);
         const url = await uploadImageFileToCloudinary(toUpload[i], {
-          folder: "hotcol-hr-chat",
+          folder: "atrio-hr-chat",
         });
         uploaded.push(url);
       }

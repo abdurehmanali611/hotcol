@@ -486,7 +486,7 @@ html.dark select:-webkit-autofill,
     flex-shrink: 0;
   }
 
-  .inactive-audit-print-hotcol-badge {
+  .inactive-audit-print-atrio-badge {
     display: flex;
     align-items: center;
     gap: 6px;
@@ -496,14 +496,14 @@ html.dark select:-webkit-autofill,
     padding: 4px 8px;
   }
 
-  .inactive-audit-print-hotcol-logo {
+  .inactive-audit-print-atrio-logo {
     width: 7mm;
     height: 7mm;
     border-radius: 4px;
     object-fit: cover;
   }
 
-  .inactive-audit-print-hotcol-name {
+  .inactive-audit-print-atrio-name {
     font-size: 7px;
     font-weight: 700;
     letter-spacing: 0.08em;
@@ -769,7 +769,7 @@ html.dark select:-webkit-autofill,
     line-height: 1.35;
   }
 
-  .inactive-audit-print-hotcol-inline {
+  .inactive-audit-print-atrio-inline {
     font-weight: 700;
     color: #065f46;
   }

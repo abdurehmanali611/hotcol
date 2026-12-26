@@ -1,5 +1,5 @@
 /**
- * HostPilot — Sales Workflow Guide (EN + AM). Run:
+ * Atrio — Sales Workflow Guide (EN + AM). Run:
  *   node scripts/generate-sales-workflow-pdf.mjs
  */
 import { jsPDF } from "jspdf";
@@ -9,7 +9,7 @@ import { fileURLToPath } from "url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const outDir = path.join(__dirname, "..", "docs");
-const outPath = path.join(outDir, "HotCol-Sales-Workflow-Guide.pdf");
+const outPath = path.join(outDir, "Atrio-Sales-Workflow-Guide.pdf");
 
 const doc = new jsPDF({ unit: "mm", format: "a4" });
 const pageW = doc.internal.pageSize.getWidth();
@@ -41,7 +41,7 @@ function footer() {
   doc.setFont("helvetica", "normal");
   doc.setFontSize(8);
   doc.setTextColor(130);
-  doc.text(`HostPilot — Sales Workflow Guide · Page ${page}`, pageW / 2, pageH - 8, { align: "center" });
+  doc.text(`Atrio — Sales Workflow Guide · Page ${page}`, pageW / 2, pageH - 8, { align: "center" });
   doc.setTextColor(0);
 }
 function newPage() { footer(); doc.addPage(); page++; y = margin; }
@@ -153,21 +153,21 @@ doc.rect(0, 70, pageW, 3, "F");
 doc.setTextColor(255);
 doc.setFont("helvetica", "bold");
 doc.setFontSize(30);
-doc.text("HostPilot", margin, 34);
+doc.text("Atrio", margin, 34);
 doc.setFontSize(15);
 doc.setFont("helvetica", "normal");
 doc.text("Complete System Workflow Guide for Sales", margin, 46);
 doc.setFont(ETH, "bold");
 doc.setFontSize(13);
-doc.text("የሆትኮል ስርዓት አጠቃላይ የስራ ፍሰት መመሪያ", margin, 58);
+doc.text("የአትሪዮ ስርዓት አጠቃላይ የስራ ፍሰት መመሪያ", margin, 58);
 y = 95;
 doc.setTextColor(30);
 doc.setFont("helvetica", "normal");
 doc.setFontSize(11);
 para(
-  "This guide explains the whole HostPilot platform for our sales representatives. It covers the 6 HostPilot applications, how a property uses them day to day, and the exact workflows you can present to clients — in English and Amharic, side by side.",
+  "This guide explains the whole Atrio platform for our sales representatives. It covers the 6 Atrio applications, how a property uses them day to day, and the exact workflows you can present to clients — in English and Amharic, side by side.",
 );
-para("ይህ መመሪያ የሆትኮልን ፕላትፎርም በሙሉ ለሽያጭ ቡድናችን ያስረዳል። ስድስቱን የሆትኮል መተግበሪያዎች፣ አንድ ሆቴል ወይም ካፌ በየቀኑ እንዴት እንደሚጠቀምባቸው እና ለደንበኞች ልታቀርቡት የሚችሉትን የስራ ፍሰቶች በእንግሊዝኛና በአማርኛ ያብራራል።", ETH, 11, 30);
+para("ይህ መመሪያ የአትሪዮን ፕላትፎርም በሙሉ ለሽያጭ ቡድናችን ያስረዳል። ስድስቱን የአትሪዮ መተግበሪያዎች፣ አንድ ሆቴል ወይም ካፌ በየቀኑ እንዴት እንደሚጠቀምባቸው እና ለደንበኞች ልታቀርቡት የሚችሉትን የስራ ፍሰቶች በእንግሊዝኛና በአማርኛ ያብራራል።", ETH, 11, 30);
 doc.setFont("helvetica", "italic");
 doc.setFontSize(9);
 doc.setTextColor(120);
@@ -175,18 +175,18 @@ doc.text(`Apex Solution · ${new Date().toLocaleDateString("en-GB", { year: "num
 newPage();
 
 // ================= 1. OVERVIEW =================
-band("1. What is HostPilot?  /  ሆትኮል ምንድነው?");
+band("1. What is Atrio?  /  አትሪዮ ምንድነው?");
 para(
-  "HostPilot is a multi-property hospitality management platform for hotels, cafes & restaurants. One company signs up once and gets a suite of connected applications that share one database: staff apps, guest apps, an owner mobile app, and an admin/Apex dashboard.",
+  "Atrio is a multi-property hospitality management platform for hotels, cafes & restaurants. One company signs up once and gets a suite of connected applications that share one database: staff apps, guest apps, an owner mobile app, and an admin/Apex dashboard.",
 );
-para("ሆትኮል ለሆቴሎች፣ ለካፌዎችና ለሬስቶራንቶች የተዘጋጀ የሆስፒታሊቲ አስተዳደር ፕላትፎርም ነው። አንድ ድርጅት አንድ ጊዜ ተመዝግቦ ሁሉንም መተግበሪያዎች ይጠቀማል — የሰራተኞች፣ የእንግዶች፣ የባለቤት እና የአስተዳዳሪ መተግበሪያዎች፣ ሁሉም በአንድ ዳታቤዝ ላይ ተገናኝተው ይሰራሉ።", ETH, 10, 60);
+para("አትሪዮ ለሆቴሎች፣ ለካፌዎችና ለሬስቶራንቶች የተዘጋጀ የሆስፒታሊቲ አስተዳደር ፕላትፎርም ነው። አንድ ድርጅት አንድ ጊዜ ተመዝግቦ ሁሉንም መተግበሪያዎች ይጠቀማል — የሰራተኞች፣ የእንግዶች፣ የባለቤት እና የአስተዳዳሪ መተግበሪያዎች፣ ሁሉም በአንድ ዳታቤዝ ላይ ተገናኝተው ይሰራሉ።", ETH, 10, 60);
 table(["App", "Who uses it", "What it does"], [
-  ["hotcol-user", "Manager, Reception, HR, Finance, Store, Cashier", "Core staff app: hotel operations, cafe, HR, finance, inventory"],
-  ["hotcol-waiter", "Waiters (cafe/restaurant)", "Take table orders from phones; request payment approval"],
-  ["hotcol-room", "Hotel guests (in-room)", "Guest portal: order food/laundry, see bill, complain, rate"],
-  ["hotcol-emp", "Hotel/cafe employees", "Employee self-service: attendance, leave, payslips, chat with HR"],
-  ["hotcol-ats", "HR / hiring managers", "Recruiting: post vacancies, receive applications, hire"],
-  ["hotcol-owner", "Property owners", "Mobile oversight: revenue, staff, inventory, approvals"],
+  ["Atrio Staff", "Manager, Reception, HR, Finance, Store, Cashier", "Core staff app: hotel operations, cafe, HR, finance, inventory"],
+  ["Atrio Waiter", "Waiters (cafe/restaurant)", "Take table orders from phones; request payment approval"],
+  ["Atrio Room", "Hotel guests (in-room)", "Guest portal: order food/laundry, see bill, complain, rate"],
+  ["Atrio Employee", "Hotel/cafe employees", "Employee self-service: attendance, leave, payslips, chat with HR"],
+  ["Atrio ATS", "HR / hiring managers", "Recruiting: post vacancies, receive applications, hire"],
+  ["Atrio Owner", "Property owners", "Mobile oversight: revenue, staff, inventory, approvals"],
 ], [34, 62, 78]);
 
 // ================= 2. REPO DETAILS =================
@@ -197,22 +197,22 @@ function repo(name, en, am) {
   para(en);
   para(am, ETH, 10, 60);
 }
-repo("hotcol-user — Staff Operations (the heart of the system)",
+repo("Atrio Staff — Staff Operations (the heart of the system)",
   "The main application used inside the property. Roles: Manager (full oversight: occupancy, ADR/RevPAR reports, rate plans), Reception (check-in/out, active stays, bills), CMLeader (housekeeping assignments), Finance (payroll, credit, VAT), HR (employees, leave, payroll), HotelCashier & HotelStore (orders, cash-outs, stock). Every daily operation — a room sale, a cafe order, a staff salary — runs through this app.",
   "በሆቴሉ ውስጥ የሚሰራው ዋና መተግበሪያ። ሚናዎች፡ ሜኔጀር፣ ሪሴፕሽን (የመግባት/የመውጫ፣ ንቁ እንግዳ፣ ሂሳብ)፣ ጽዳት/ስራ ሐላፊ (CMLeader)፣ ፋይናንስ፣ HR፡ እያንዳንዱ የዕለት ስራ — የክፍል ሽያጭ፣ የካፌ ትዕዛዝ፣ ደመወዝ — ሁሉም በዚህ መተግበሪያ በኩል ይነዳል።");
-repo("hotcol-waiter — Waiter Portal (cafe/restaurant)",
+repo("Atrio Waiter — Waiter Portal (cafe/restaurant)",
   "Waiters sign in with a 6-digit passkey from their phone, take table orders, and send kitchen/bar tickets automatically. They cannot mark bills paid; they request payment approval from the cashier. Recipe stock is checked live, so a waiter can never sell an item whose ingredients are finished.",
   "ዌተሮች በስልካቸው በ6-አሃዝ ፓስኮድ ገብተው የጠረጴዛ ትዕዛዝ ይወስዳሉ፣ ኪቹን/ባር በራሱ ይደርሳቸዋል። ሂሳብ መዘጋትን አይችሉም — የክፍያ ፍቃድ ከካሸር ይጠይቃሉ። የምግብ ስቶክ በቀጥታ ይጣራል ስለዚህ ያለ እቅፎ ንጥ አይሸምም።");
-repo("hotcol-room — Guest Portal (in the hotel room)",
-  "Each guest gets a one-time code. Inside their room they can order food and laundry, watch their live bill, call the front desk, file a complaint, and rate their stay at checkout. Everything they consume is posted automatically to their room bill in hotcol-user.",
+repo("Atrio Room — Guest Portal (in the hotel room)",
+  "Each guest gets a one-time code. Inside their room they can order food and laundry, watch their live bill, call the front desk, file a complaint, and rate their stay at checkout. Everything they consume is posted automatically to their room bill in Atrio Staff.",
   "እያንዳንዱ እንግዳ አንድ ጊዜ ተሰጥቶት የሆነ ኮድ ያገኛል። በክፍሉ ውስጥ ሆኖ ምግብና ልብስ ማጠቢያ ማዘዝ፣ የቀጥታ ሂሳቡን ማየት፣ በሬውን መደወል፣ አስተያየት መዶር እና በውጭ ሲወጣ ደረጃ መስጠት ይችላል።");
-repo("hotcol-emp — Employee Self-Service",
+repo("Atrio Employee — Employee Self-Service",
   "Staff log in to see their attendance, request leave, view payslips, track their requests through approval flow, and chat directly with HR. HR responds and moves requests through the same approval engine the manager uses.",
   "ሰራተኞች ገብተው የሰራበት ጊዜ፣ የእረፍት ጥያቄ፣ የደመወዝ ደረሳቸው ያያሉ፣ ጥያቄያቸውን በፍቃድ ደረጃ ይከታተላሉ፣ ከHR ጋር በቀጥታ ይወያያሉ። HR ተመሳሳይ የፍቃድ ሞተር ይጠቀማል።");
-repo("hotcol-ats — Recruiting (Applicant Tracking)",
+repo("Atrio ATS — Recruiting (Applicant Tracking)",
   "Hotels publish vacancies with a per-property careers link. Candidates apply online with their CV. HR reviews applications, moves them through the pipeline, and hires — the new hire automatically appears as an employee in the HR module with a portal OTP.",
   "ሆቴሎች ቦታዎችን በእያንዳንዱ ንብረት የካሪየር ማስፈንጠሪያ ያትማሉ። እጩዎች በመስመር ላይ ከCV ጋር ያመለክታሉ። HR አይታዘበናል፣ በአይነቱ ያልፋፋል፣ መቅጠርን ያረጋግጣል — አዲሱ ሰው በራሱ ወደ ሠራተኛ እና ወደ ፖርታል OTP ይገባል።");
-repo("hotcol-owner — Owner Mobile App",
+repo("Atrio Owner — Owner Mobile App",
   "Owners open the Expo mobile app to see every property at a glance: revenue, occupancy, cafe sales, inventory value, staff, pending approvals, and subscription status. They approve payment proofs and manage staff logins — without touching day-to-day operations.",
   "ባለቤቶች በኤክስፖ የሞባይል መተግበሪያ በቅርብ ጊዜ የሁሉንም ንብረቶች ገቢ፣ የሙሉነት ደረጃ፣ የካፌ ሽያጭ፣ የክምችት እሴት፣ ሰራተኞች፣ ፍቃድ የሚጠብቁ እና የምዝገባ ሁኔታ ያያሉ። የክፍያ ማረጋገጫ ያጸድቃሉ፣ የሰራተኛ መግቢያም ያስተዳድራሉ — የዕለት ስራ አይነኩ።");
 
@@ -221,26 +221,26 @@ band("3. End-to-end workflows  /  ከጫፍ እስከ ጫፍ የስራ ፍሰቶ
 
 h2("A. Hotel guest journey — from arrival to checkout", "የሆቴል እንግዳ ጉዞ ከመግባት እስከ መውጫ");
 step(1, "Reservation or walk-in", "The guest books online/phone (source: website/phone/agency) or simply walks in. Walk-ins get a reservation with source 'walk_in'.");
-step(2, "Check-in (Reception)", "Reception creates the stay in hotcol-user: room(s), nights, rate plan, guest details. A guest OTP is issued for the room portal.");
-step(3, "In-room services (hotcol-room)", "The guest orders food/laundry from the room. Orders post to the room folio as bill lines and appear on live dashboards.");
+step(2, "Check-in (Reception)", "Reception creates the stay in Atrio Staff: room(s), nights, rate plan, guest details. A guest OTP is issued for the room portal.");
+step(3, "In-room services (Atrio Room)", "The guest orders food/laundry from the room. Orders post to the room folio as bill lines and appear on live dashboards.");
 step(4, "Housekeeping & maintenance (CMLeader)", "CM app assigns rooms to cleaners; room statuses move vacant_dirty → cleaned → inspected → vacant_clean, visible to reception in real time.");
 step(5, "Checkout & payment", "Reception finalizes nights, applies tax/rate plan, settles the bill (cash/bank/telebirr), prints receipt. Room becomes vacant_dirty.");
-step(6, "Rating & reporting", "The guest can rate the stay; the manager sees occupancy, ADR, RevPAR and walk-in vs booking-source reports in hotcol-user.");
+step(6, "Rating & reporting", "The guest can rate the stay; the manager sees occupancy, ADR, RevPAR and walk-in vs booking-source reports in Atrio Staff.");
 
 h2("B. Cafe/restaurant service cycle", "የካፌ/ሬስቶራንት የአገልግሎት ዑደት");
-step(1, "Waiter takes the order (hotcol-waiter)", "Order is checked against live recipe stock — unavailable dishes are blocked.");
+step(1, "Waiter takes the order (Atrio Waiter)", "Order is checked against live recipe stock — unavailable dishes are blocked.");
 step(2, "Kitchen/bar ticket", "The order appears on Chef/Bar station screens; staff mark items served.");
 step(3, "Payment (Cashier)", "Waiter requests payment approval; the cashier confirms the payment method and closes the bill.");
 step(4, "Stock & P&L", "Recipe ingredients are consumed from inventory; daily revenue, station snapshots and cost control update automatically.");
 
 h2("C. HR: hire → onboard → pay", "HR፡ መቅጠር → መግባት → ደመወዝ");
-step(1, "Vacancy & applications (hotcol-ats)", "HR posts a vacancy; candidates apply with CV via the property's careers link.");
+step(1, "Vacancy & applications (Atrio ATS)", "HR posts a vacancy; candidates apply with CV via the property's careers link.");
 step(2, "Hire", "HR hires an application — an employee record is auto-created with a portal OTP.");
-step(3, "Employee self-service (hotcol-emp)", "The employee marks attendance, requests leave, chats with HR; each request follows the approval flow.");
-step(4, "Payroll (Manager/Finance in hotcol-user)", "Payroll period runs: gross, allowances, deductions, attendance-based adjustments → payslips published to the employee app.");
+step(3, "Employee self-service (Atrio Employee)", "The employee marks attendance, requests leave, chats with HR; each request follows the approval flow.");
+step(4, "Payroll (Manager/Finance in Atrio Staff)", "Payroll period runs: gross, allowances, deductions, attendance-based adjustments → payslips published to the employee app.");
 
 h2("D. Owner oversight", "የባለቤት ቁጥጥር");
-step(1, "Owner logs into hotcol-owner", "Chooses a property and a report period.");
+step(1, "Owner logs into Atrio Owner", "Chooses a property and a report period.");
 step(2, "Review", "Revenue, occupancy, cafe sales, inventory value, staff, and open approvals update from the same live database.");
 step(3, "Approve", "The owner verifies subscription/payment proofs, which unlock module continuation.");
 
@@ -252,17 +252,17 @@ step(3, "Receive & audit", "Goods are received against approved vouchers; monthl
 // ================= 4. ROLES =================
 band("4. Role ↔ app quick map  /  ሚና ↔ መተግበሪያ");
 table(["Person", "App they open", "Key actions"], [
-  ["Manager", "hotcol-user", "Reports (ADR/RevPAR/occupancy), rates, HR, approvals"],
-  ["Reception", "hotcol-user", "Check-in/out, bills, guests, police report"],
-  ["CMLeader", "hotcol-user", "Cleaning/maintenance assignments"],
-  ["HotelCashier", "hotcol-user", "Cash-outs, payment verification"],
-  ["Waiter", "hotcol-waiter", "Orders, payment approval requests"],
-  ["Chef/Bar", "hotcol-user", "Station tickets, stock"],
-  ["Employee", "hotcol-emp", "Attendance, leave, payslip, HR chat"],
-  ["HR", "hotcol-user + hotcol-ats", "Hire, attendance, payroll, leave"],
-  ["Finance", "hotcol-user", "Payroll, credit, VAT, cashouts"],
-  ["Guest", "hotcol-room", "Orders, bill, complaint, rating"],
-  ["Owner", "hotcol-owner", "Portfolio KPIs, approvals, payments"],
+  ["Manager", "Atrio Staff", "Reports (ADR/RevPAR/occupancy), rates, HR, approvals"],
+  ["Reception", "Atrio Staff", "Check-in/out, bills, guests, police report"],
+  ["CMLeader", "Atrio Staff", "Cleaning/maintenance assignments"],
+  ["HotelCashier", "Atrio Staff", "Cash-outs, payment verification"],
+  ["Waiter", "Atrio Waiter", "Orders, payment approval requests"],
+  ["Chef/Bar", "Atrio Staff", "Station tickets, stock"],
+  ["Employee", "Atrio Employee", "Attendance, leave, payslip, HR chat"],
+  ["HR", "Atrio Staff + Atrio ATS", "Hire, attendance, payroll, leave"],
+  ["Finance", "Atrio Staff", "Payroll, credit, VAT, cashouts"],
+  ["Guest", "Atrio Room", "Orders, bill, complaint, rating"],
+  ["Owner", "Atrio Owner", "Portfolio KPIs, approvals, payments"],
 ], [32, 55, 87]);
 
 // ================= 5. TALKING POINTS =================
@@ -309,10 +309,10 @@ table(["Property", "Username", "Password", "Role"], [
 
 h2("Other access types (OTP / passkey / owner)", "ሌሎች የመዳረሻ ዓይነቶች");
 bullets([
-  "Employee portal (hotcol-emp): employee logs in with HR-issued portal OTP (one-time code set by HR). Example seeded OTP: Mulunesh Ahmed (Apex Hotel, Chef) → OTP 87F7FK.",
-  "Waiter portal (hotcol-waiter): 6-digit waiter passkey, set per waiter (ChangeWaiterPasskeyButton). If passkey is empty, the waiter cannot log in until a passkey is assigned.",
-  "Guest room portal (hotcol-room): 6-digit guest OTP issued at check-in by reception, unique per active stay.",
-  "Owner app (hotcol-owner): owner accounts (e.g. apexOwner, bazOwner, gtOwner) — password set per owner, not the shared test password; ask Apex for owner credentials.",
+  "Employee portal (Atrio Employee): employee logs in with HR-issued portal OTP (one-time code set by HR). Example seeded OTP: Mulunesh Ahmed (Apex Hotel, Chef) → OTP 87F7FK.",
+  "Waiter portal (Atrio Waiter): 6-digit waiter passkey, set per waiter (ChangeWaiterPasskeyButton). If passkey is empty, the waiter cannot log in until a passkey is assigned.",
+  "Guest room portal (Atrio Room): 6-digit guest OTP issued at check-in by reception, unique per active stay.",
+  "Owner app (Atrio Owner): owner accounts (e.g. apexOwner, bazOwner, gtOwner) — password set per owner, not the shared test password; ask Apex for owner credentials.",
 ]);
 para("የሰራተኛ ፖርታል፡ በHR የተሰጠ OTP። ዌተር ፖርታል፡ 6-አሃዝ ፓስኮድ። የእንግዳ ፖርታል፡ በሪሴፕሽን የተሰጠ OTP። የባለቤት መተግበሪያ፡ የራሱ የይለፍ ቃል አለው።", ETH, 10, 60);
 

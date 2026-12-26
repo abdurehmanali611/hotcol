@@ -23,7 +23,7 @@ export type CafePrintTicket = {
 export const POS_AGENT_DEFAULT_URL = "http://127.0.0.1:1818";
 export const POS_AGENT_DOWNLOAD_PATH = "/api/pos-agent/server";
 export const POS_AGENT_LAUNCHER_DOWNLOAD_PATH = "/api/pos-agent/launcher";
-const POS_PRINTER_STORAGE_KEY = "hotcol_pos_printer_name";
+const POS_PRINTER_STORAGE_KEY = "atrio_pos_printer_name";
 
 export function posAgentBaseUrl(): string {
   const fromEnv =
@@ -40,7 +40,7 @@ function cafePrintPropertyName(hotelName?: string): string {
     if (display) return display;
   }
   const raw = String(hotelName || "").trim();
-  if (!raw || /^TIN_/i.test(raw)) return "HostPilot";
+  if (!raw || /^TIN_/i.test(raw)) return "Atrio";
   return raw;
 }
 
@@ -103,7 +103,7 @@ export async function fetchPosAgentPrinters(): Promise<string[]> {
 
 export async function printPosAgentTestTicket(): Promise<void> {
   await printCafeOrderTicket({
-    hotelName: "HostPilot",
+    hotelName: "Atrio",
     tableNo: 0,
     tableLabel: "Test",
     waiterName: "Setup",

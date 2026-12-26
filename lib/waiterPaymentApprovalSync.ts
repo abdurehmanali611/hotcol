@@ -1,10 +1,10 @@
 /** Cross-tab + in-app bump when waiter payment-approval requests change. */
 
-const CHANNEL = "hotcol-waiter-payment-approval";
-const STORAGE_KEY = "hotcol_waiter_payment_approval_bump";
+const CHANNEL = "atrio-waiter-payment-approval";
+const STORAGE_KEY = "atrio_waiter_payment_approval_bump";
 
 export const WAITER_PAYMENT_APPROVAL_CHANGED_EVENT =
-  "hotcol-waiter-payment-approval-changed";
+  "atrio-waiter-payment-approval-changed";
 
 export function bumpWaiterPaymentApprovalFeed(): void {
   if (typeof window === "undefined") return;

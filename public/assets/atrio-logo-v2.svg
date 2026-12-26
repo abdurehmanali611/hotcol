@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 280" role="img" aria-label="Atrio logo">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="920" y2="280" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#F7F1E8"/>
+      <stop offset="1" stop-color="#EFE4D4"/>
+    </linearGradient>
+    <linearGradient id="ink" x1="60" y1="40" x2="210" y2="230" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#2B2118"/>
+      <stop offset="1" stop-color="#1A140F"/>
+    </linearGradient>
+    <linearGradient id="clay" x1="90" y1="70" x2="180" y2="200" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#E39A62"/>
+      <stop offset="1" stop-color="#C4653A"/>
+    </linearGradient>
+  </defs>
+  <rect width="920" height="280" rx="28" fill="url(#bg)"/>
+  <g transform="translate(42 40)">
+    <rect width="200" height="200" rx="54" fill="#FFF9F2"/>
+    <path d="M58 142c0-40 24-72 42-86 18 14 42 46 42 86" fill="none" stroke="url(#ink)" stroke-width="14" stroke-linecap="round"/>
+    <path d="M78 142c0-24 12-44 22-54 10 10 22 30 22 54" fill="none" stroke="url(#clay)" stroke-width="12" stroke-linecap="round"/>
+    <circle cx="100" cy="118" r="9" fill="#C4653A"/>
+    <path d="M52 154h96" stroke="url(#ink)" stroke-width="10" stroke-linecap="round"/>
+  </g>
+  <text x="278" y="150" fill="#1A140F" font-family="Georgia, 'Times New Roman', serif" font-size="86" font-style="italic" font-weight="600">Atrio</text>
+  <text x="282" y="196" fill="#C4653A" font-family="Segoe UI, Arial, sans-serif" font-size="17" letter-spacing="3.5">OPEN HOUSE. OPEN HEART.</text>
+</svg>

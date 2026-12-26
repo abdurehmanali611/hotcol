@@ -11,8 +11,8 @@
 ## File map
 
 ### Notifications
-- Create: `components/notifications/HotcolNotificationCenter.tsx`
-- Create: `lib/hotcolUnifiedNotifications.ts` (merge + filter types)
+- Create: `components/notifications/AtrioNotificationCenter.tsx`
+- Create: `lib/atrioUnifiedNotifications.ts` (merge + filter types)
 - Modify: `app/(Hotel)/Manager/page.tsx`, `app/(Cafe)/Admin/page.tsx` (and other dual-bell terminals if needed)
 - Keep: `HrNotificationCenter` internals reusable or inline fetch; `InventoryNotificationCenter` builders
 
@@ -36,7 +36,7 @@
 
 ## Task 1: Unified notification center
 
-**Files:** create HotcolNotificationCenter + merge helper; wire Manager + Café Admin.
+**Files:** create AtrioNotificationCenter + merge helper; wire Manager + Café Admin.
 
 - [ ] Build merge adapter (HR fetch + inventory/lodging props)
 - [ ] UI: badge, list, chips All/HR/Rooming/Inventory

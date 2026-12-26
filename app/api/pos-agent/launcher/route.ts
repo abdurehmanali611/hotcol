@@ -8,14 +8,14 @@ export async function GET() {
   const filePath = join(
     process.cwd(),
     "pos-agent",
-    "Start HotCol POS Agent.bat",
+    "Start Atrio POS Agent.bat",
   );
   const body = await readFile(filePath);
   return new Response(body, {
     headers: {
       "Content-Type": "application/x-bat; charset=utf-8",
       "Content-Disposition":
-        'attachment; filename="Start HotCol POS Agent.bat"',
+        'attachment; filename="Start Atrio POS Agent.bat"',
       "Cache-Control": "no-store",
     },
   });

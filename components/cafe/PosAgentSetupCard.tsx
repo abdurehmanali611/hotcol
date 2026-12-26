@@ -132,7 +132,7 @@ export default function PosAgentSetupCard() {
               , download the launcher and the agent file into the same folder,
               then double-click{" "}
               <code className="rounded bg-background px-1.5 py-0.5 text-foreground">
-                Start HotCol POS Agent.bat
+                Start Atrio POS Agent.bat
               </code>
               . Keep that window open while the café is open.
             </p>
@@ -140,7 +140,7 @@ export default function PosAgentSetupCard() {
               <Button asChild className="h-10">
                 <a
                   href={POS_AGENT_LAUNCHER_DOWNLOAD_PATH}
-                  download="Start HotCol POS Agent.bat"
+                  download="Start Atrio POS Agent.bat"
                 >
                   <Download className="mr-2 h-4 w-4" />
                   Download launcher

@@ -70,7 +70,7 @@ export function normalizeCrystalAiResponse(
 }
 
 /**
- * Call HostPilot Next proxy → your Colab/ngrok (or production) assist URL.
+ * Call Atrio Next proxy → your Colab/ngrok (or production) assist URL.
  * Returns null when assist is unavailable / disabled / errors (fuzzy-only fallback).
  */
 export async function requestCrystalAiAssist(

@@ -33,7 +33,7 @@
 
 ### UI
 
-- New `HotcolNotificationCenter` replaces side-by-side `HrNotificationCenter` + `InventoryNotificationCenter` where both appear (Hotel Manager, Café Admin, and other terminals that already show the ops bell — keep audience rules).
+- New `AtrioNotificationCenter` replaces side-by-side `HrNotificationCenter` + `InventoryNotificationCenter` where both appear (Hotel Manager, Café Admin, and other terminals that already show the ops bell — keep audience rules).
 - Single badge = unread across merged sources.
 - Popover: newest first; source chip; title; body snippet; time.
 - Filter chips: **All · HR · Rooming · Inventory**.

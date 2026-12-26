@@ -61,8 +61,8 @@ export function HrOtpResetApprovalPanel() {
 
   useEffect(() => {
     const onRefresh = () => void load();
-    window.addEventListener("hotcol-hr-refresh", onRefresh);
-    return () => window.removeEventListener("hotcol-hr-refresh", onRefresh);
+    window.addEventListener("atrio-hr-refresh", onRefresh);
+    return () => window.removeEventListener("atrio-hr-refresh", onRefresh);
   }, [load]);
 
   const decide = async (row: HrOtpResetRequest, approve: boolean) => {

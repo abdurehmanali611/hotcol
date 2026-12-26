@@ -1,8 +1,8 @@
-# HotCol HR — Configurable Approval Hierarchies + ESS
+# Atrio HR — Configurable Approval Hierarchies + ESS
 
 **Date:** 2026-09-26  
 **Status:** Ready for review  
-**Parent:** `docs/superpowers/specs/2026-09-25-hotcol-hr-ess-design.md`  
+**Parent:** `docs/superpowers/specs/2026-09-25-atrio-hr-ess-design.md`  
 **Supersedes (Phase A slice):** fixed “supervisor recommend → Manager countersign” as the *only* leave path; biometrics gateway (out of scope — devices collect punches themselves)
 
 ---

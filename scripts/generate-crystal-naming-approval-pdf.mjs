@@ -61,8 +61,8 @@ const { createPrismaClient } = await import(
 );
 
 const outDir = path.join(root, "docs");
-const outPdf = path.join(outDir, "HotCol-Crystal-Naming-Approval.pdf");
-const outJson = path.join(outDir, "HotCol-Crystal-Naming-Approval.json");
+const outPdf = path.join(outDir, "Atrio-Crystal-Naming-Approval.pdf");
+const outJson = path.join(outDir, "Atrio-Crystal-Naming-Approval.json");
 
 /** @typedef {{ raw: string, source: string, hotel: string }} NameHit */
 
@@ -987,7 +987,7 @@ function buildPdf(clusters, meta, recommendedAdditions) {
     doc.setFontSize(7);
     doc.setTextColor(110);
     doc.text(
-      `HostPilot — Crystal naming approval (READ-ONLY draft)  ·  ${meta.generatedAt}  ·  Page ${page}`,
+      `Atrio — Crystal naming approval (READ-ONLY draft)  ·  ${meta.generatedAt}  ·  Page ${page}`,
       pageW / 2,
       pageH - 6,
       { align: "center" },

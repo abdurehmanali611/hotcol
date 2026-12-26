@@ -1,4 +1,4 @@
-# HostPilot User (tenant app)
+# Atrio User (tenant app)
 
 Next.js frontend with a GraphQL API in `BackEnd/`. Database schema and migrations live in `BackEnd/prisma/`.
 
@@ -32,4 +32,4 @@ Runs ESLint, Next.js production build, and `prisma generate` in BackEnd.
 | `npm run db:push --prefix BackEnd` | Push schema (dev only) |
 | `npm run db:studio --prefix BackEnd` | Prisma Studio |
 
-This `BackEnd/` folder is the shared GraphQL API for hotcol-user, hotcol (Apex), hotcol-waiter, hotcol-room, hotcol-ats, hotcol-emp, and hotcol-owner. Production URL: `https://hotcol-backend.vercel.app/graphql`.
+This `BackEnd/` folder is the shared GraphQL API for hotcol-user, atrio (Apex), hotcol-waiter, hotcol-room, hotcol-ats, hotcol-emp, and hotcol-owner. Production URL: `https://hotcol-backend.vercel.app/graphql`.

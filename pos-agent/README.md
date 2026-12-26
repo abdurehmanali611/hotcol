@@ -1,4 +1,4 @@
-# HostPilot POS agent (analog café)
+# Atrio POS agent (analog café)
 
 The POS agent is a **small local program that runs on the cashier PC**. The browser cannot talk to a USB thermal printer directly, so the café app sends the ticket to this agent on `http://127.0.0.1:1818`, and the agent sends raw ESC/POS bytes to Windows.
 
@@ -25,9 +25,9 @@ cd pos-agent
 node server.mjs
 ```
 
-You should see: `[hotcol-pos-agent] listening on http://127.0.0.1:1818`.
+You should see: `[atrio-pos-agent] listening on http://127.0.0.1:1818`.
 
-If you want a double-click start on Windows, use `Start HotCol POS Agent.bat`
+If you want a double-click start on Windows, use `Start Atrio POS Agent.bat`
 in the same folder as `server.mjs`.
 
 3. Optional env vars (PowerShell):
@@ -52,7 +52,7 @@ If the café app is on another host, set `NEXT_PUBLIC_POS_AGENT_URL` (still usua
 
 ## Ground / production (each analog cashier PC)
 
-Install Node.js LTS on the cashier computer. Copy the `pos-agent` folder (or at least `server.mjs` plus `Start HotCol POS Agent.bat`). Run the agent **at Windows logon** (Task Scheduler, Startup folder, or a small service wrapper).
+Install Node.js LTS on the cashier computer. Copy the `pos-agent` folder (or at least `server.mjs` plus `Start Atrio POS Agent.bat`). Run the agent **at Windows logon** (Task Scheduler, Startup folder, or a small service wrapper).
 
 1. USB printer plugged into **that** cashier PC (not a remote print server unless you know the share name).
 2. Share the printer in Windows (Devices and Printers → printer → Printer properties → Sharing).
@@ -60,13 +60,13 @@ Install Node.js LTS on the cashier computer. Copy the `pos-agent` folder (or at 
 
 ```powershell
 $env:POS_PRINTER_NAME = "POS-80"
-node C:\HostPilot\pos-agent\server.mjs
+node C:\Atrio\pos-agent\server.mjs
 ```
 
-Or put `Start HotCol POS Agent.bat` beside `server.mjs` and double-click the
+Or put `Start Atrio POS Agent.bat` beside `server.mjs` and double-click the
 launcher.
 
-4. The cashier uses Chrome/Edge to open the HostPilot café URL. The POS agent stays local; the GraphQL API stays on your server.
+4. The cashier uses Chrome/Edge to open the Atrio café URL. The POS agent stays local; the GraphQL API stays on your server.
 5. If two cashiers each have a printer, each PC runs its own agent on `127.0.0.1:1818`. Do not point one browser at another PC’s agent unless you intentionally change the URL (not recommended).
 
 ## Typical failures
@@ -79,4 +79,4 @@ launcher.
 | “Could not send the ticket…” | Printer not shared as `\\localhost\Name` |
 | Ticket prints but order Failed | API save failed after print — retry; manager sees Failed |
 
-The Chrome extension timeout (`chrome: call method`) is unrelated to HostPilot; it comes from a browser extension, not the POS agent.
+The Chrome extension timeout (`chrome: call method`) is unrelated to Atrio; it comes from a browser extension, not the POS agent.

@@ -1,6 +1,6 @@
 "use client";
 
-import { APEX_SOLUTION, HOTCOL_SYSTEM } from "@/constants/branding";
+import { APEX_SOLUTION, ATRIO_SYSTEM } from "@/constants/branding";
 import type { LodgingBillLine, LodgingStay } from "@/lib/api/lodgingRooms";
 import {
   billLineGrossAmount,
@@ -375,17 +375,17 @@ export function LodgingStayDepartureReceipt({
             <div className="flex shrink-0 items-center gap-2 text-right text-xs leading-snug text-zinc-300">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src={HOTCOL_SYSTEM.logoPath}
-                alt={HOTCOL_SYSTEM.name}
+                src={ATRIO_SYSTEM.logoPath}
+                alt={ATRIO_SYSTEM.name}
                 width={28}
                 height={28}
-                className="h-7 w-7 shrink-0 rounded object-cover"
+                className="h-7 w-7 shrink-0 rounded object-contain"
               />
               <div>
                 <p>
                   Powered by{" "}
                   <span className="font-medium text-zinc-100">
-                    {HOTCOL_SYSTEM.name}
+                    {ATRIO_SYSTEM.name}
                   </span>
                 </p>
                 <p className="mt-0.5">Thank you for staying with us.</p>

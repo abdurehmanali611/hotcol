@@ -6,7 +6,7 @@ import { invalidateGraphqlListCache } from "./graphqlListCache";
 
 /** Matches `app/page.tsx` (login is the home route). */
 const LOGIN_PATH = "/";
-const TOAST_ID = "hotcol-session-expired";
+const TOAST_ID = "atrio-session-expired";
 
 let redirectScheduled = false;
 

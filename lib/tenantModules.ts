@@ -36,7 +36,7 @@ const WAITER_ORDERING_KEY = "tenant_waiter_ordering_enabled";
 const WAITER_PAYMENT_APPROVAL_KEY = "tenant_waiter_payment_approval_enabled";
 
 export const TENANT_SUBSCRIPTION_CHANGED_EVENT =
-  "hotcol-tenant-subscription-changed";
+  "atrio-tenant-subscription-changed";
 
 function notifyTenantSubscriptionChanged() {
   if (typeof window === "undefined") return;

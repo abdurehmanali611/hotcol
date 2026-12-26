@@ -1,6 +1,6 @@
 "use client";
 
-import { APEX_SOLUTION, HOTCOL_SYSTEM } from "@/constants/branding";
+import { APEX_SOLUTION, ATRIO_SYSTEM } from "@/constants/branding";
 import type { LodgingStay } from "@/lib/api/lodgingRooms";
 import { cn } from "@/lib/utils";
 
@@ -119,18 +119,18 @@ export function LodgingRegistrationCard({
             <div className="flex items-center gap-2.5 rounded-xl border border-zinc-200 bg-white px-3 py-2 shadow-sm">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src={HOTCOL_SYSTEM.logoPath}
-                alt={HOTCOL_SYSTEM.name}
+                src={ATRIO_SYSTEM.logoPath}
+                alt={ATRIO_SYSTEM.name}
                 width={40}
                 height={40}
-                className="h-10 w-10 rounded-lg object-cover"
+                className="h-10 w-10 rounded-lg object-contain"
               />
               <div className="leading-tight">
                 <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-zinc-500">
                   System
                 </p>
                 <p className="text-sm font-semibold text-zinc-800">
-                  {HOTCOL_SYSTEM.name}
+                  {ATRIO_SYSTEM.name}
                 </p>
               </div>
             </div>
@@ -232,17 +232,17 @@ export function LodgingRegistrationCard({
           <div className="flex shrink-0 items-center gap-2 text-right text-xs leading-snug text-zinc-300">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src={HOTCOL_SYSTEM.logoPath}
-              alt={HOTCOL_SYSTEM.name}
+              src={ATRIO_SYSTEM.logoPath}
+              alt={ATRIO_SYSTEM.name}
               width={28}
               height={28}
-              className="h-7 w-7 shrink-0 rounded object-cover"
+              className="h-7 w-7 shrink-0 rounded object-contain"
             />
             <div>
               <p>
                 Powered by{" "}
                 <span className="font-medium text-zinc-100">
-                  {HOTCOL_SYSTEM.name}
+                  {ATRIO_SYSTEM.name}
                 </span>
               </p>
               <p className="mt-0.5 tabular-nums">{printedAt}</p>

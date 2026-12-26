@@ -16,7 +16,7 @@ function tenantKey() {
 }
 
 function storageKey() {
-  return `hotcol.hrLeaveTypes.v2.${tenantKey()}`;
+  return `atrio.hrLeaveTypes.v2.${tenantKey()}`;
 }
 
 function normalize(types: HrLeaveTypeSetting[]): HrLeaveTypeSetting[] {

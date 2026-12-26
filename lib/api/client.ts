@@ -38,7 +38,7 @@ function resolveGraphqlTimeoutMs(): number {
 /** Default 60s; slow links: set `NEXT_PUBLIC_GRAPHQL_TIMEOUT_MS` (10000–300000). */
 export const GRAPHQL_TIMEOUT_MS = resolveGraphqlTimeoutMs();
 
-/** Set `NEXT_PUBLIC_DEBUG_SLOW_GRAPHQL_MS` (e.g. 400) to log `[hotcol][graphql] <key> <ms>ms` in the browser console. */
+/** Set `NEXT_PUBLIC_DEBUG_SLOW_GRAPHQL_MS` (e.g. 400) to log `[atrio][graphql] <key> <ms>ms` in the browser console. */
 const GRAPHQL_SLOW_FETCH_LOG_MS = (() => {
   const raw = process.env.NEXT_PUBLIC_DEBUG_SLOW_GRAPHQL_MS;
   const n = raw ? Number.parseInt(String(raw).trim(), 10) : NaN;
@@ -122,7 +122,7 @@ function dedupeHotelListRead<T>(key: string, run: () => Promise<T>): Promise<T> 
       ) {
         const ms = Math.round(performance.now() - startedAt);
         if (ms >= GRAPHQL_SLOW_FETCH_LOG_MS) {
-          console.info(`[hotcol][graphql] ${scopedKey} ${ms}ms`);
+          console.info(`[atrio][graphql] ${scopedKey} ${ms}ms`);
         }
       }
     }
@@ -194,7 +194,7 @@ export function notifyApiFailure(error: unknown, fallback = "Request failed"): v
     if (friendly === lastFailureToast && now - lastFailureToastAt < 4000) return;
     lastFailureToast = friendly;
     lastFailureToastAt = now;
-    toast.error(friendly, { id: "hotcol-permission-denied", duration: 5000 });
+    toast.error(friendly, { id: "atrio-permission-denied", duration: 5000 });
     return;
   }
 

@@ -394,13 +394,13 @@ export async function LoginAction(
 
     if (fromGraphqlBody) {
       errorMessage = /pool timeout|failed to retrieve a connection/i.test(fromGraphqlBody)
-        ? "The API could not open a database connection. Redeploy hotcol-backend on Vercel and try again."
+        ? "The API could not open a database connection. Redeploy Atrio API on Vercel and try again."
         : fromGraphqlBody;
     } else if (
       /pool timeout|failed to retrieve a connection/i.test(String(error.message || ""))
     ) {
       errorMessage =
-        "The API could not open a database connection. Redeploy hotcol-backend on Vercel and try again.";
+        "The API could not open a database connection. Redeploy Atrio API on Vercel and try again.";
     } else if (
       error.message?.includes("Connection Timeout") ||
       error.message?.includes("Network Error")

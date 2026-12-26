@@ -366,8 +366,8 @@ export function HrPayrollPanel({
   useEffect(() => {
     if (view !== "history") return;
     const onRefresh = () => void loadHistory();
-    window.addEventListener("hotcol-hr-refresh", onRefresh);
-    return () => window.removeEventListener("hotcol-hr-refresh", onRefresh);
+    window.addEventListener("atrio-hr-refresh", onRefresh);
+    return () => window.removeEventListener("atrio-hr-refresh", onRefresh);
   }, [view, loadHistory]);
 
   const toggleId = (id: number, checked: boolean) => {

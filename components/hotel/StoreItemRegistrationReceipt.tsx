@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { APEX_SOLUTION, HOTCOL_SYSTEM } from "@/constants/branding";
+import { APEX_SOLUTION, ATRIO_SYSTEM } from "@/constants/branding";
 import { formatQtyWithUnit } from "@/lib/hotelDisplayLabels";
 import type { ItemRegistration } from "@/lib/actions";
 import { formatDepartmentWithLeader, expandLeaderSignatureBlocks } from "@/lib/departments";
@@ -245,14 +245,14 @@ export function StoreItemRegistrationReceipt({
           <div className="flex flex-col items-end gap-2 shrink-0">
             <div className="flex items-center gap-2 rounded-lg border border-zinc-200 bg-zinc-50 px-2.5 py-1.5">
               <Image
-                src={HOTCOL_SYSTEM.logoPath}
-                alt={HOTCOL_SYSTEM.name}
+                src={ATRIO_SYSTEM.logoPath}
+                alt={ATRIO_SYSTEM.name}
                 width={28}
                 height={28}
-                className="rounded-md object-cover"
+                className="rounded-md object-contain"
               />
               <span className="text-[10px] font-semibold uppercase tracking-wider text-zinc-600">
-                {HOTCOL_SYSTEM.name}
+                {ATRIO_SYSTEM.name}
               </span>
             </div>
             <div className="text-right text-xs space-y-0.5">
@@ -545,7 +545,7 @@ export function StoreItemRegistrationReceipt({
           <div className="text-right text-[10px] text-zinc-600 max-w-55">
             <p>
               Powered by{" "}
-              <span className="font-medium text-emerald-900">{HOTCOL_SYSTEM.name}</span>{" "}
+              <span className="font-medium text-emerald-900">{ATRIO_SYSTEM.name}</span>{" "}
               inventory
             </p>
             <p className="mt-0.5">Printed {new Date().toLocaleString()}</p>

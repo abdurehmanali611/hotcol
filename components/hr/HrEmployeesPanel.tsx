@@ -298,10 +298,10 @@ export function HrEmployeesPanel({
     };
     void load();
     const onChange = () => void load();
-    window.addEventListener("hotcol-hr-departments", onChange);
+    window.addEventListener("atrio-hr-departments", onChange);
     return () => {
       cancelled = true;
-      window.removeEventListener("hotcol-hr-departments", onChange);
+      window.removeEventListener("atrio-hr-departments", onChange);
     };
   }, []);
 
@@ -2075,7 +2075,7 @@ export function HrEmployeesPanel({
           <AlertDialogHeader>
             <AlertDialogTitle>Portal OTP for {issuedOtp?.name}</AlertDialogTitle>
             <AlertDialogDescription>
-              Share this code with the employee for hotcol-emp login. It stays visible
+              Share this code with the employee for Atrio Employee login. It stays visible
               to HR Manager only until their first login, then they must change it.
             </AlertDialogDescription>
           </AlertDialogHeader>

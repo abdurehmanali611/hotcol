@@ -346,10 +346,10 @@ export function HrShiftTemplatesPanel({
     };
     void loadDepts();
     const onChange = () => void loadDepts();
-    window.addEventListener("hotcol-hr-departments", onChange);
+    window.addEventListener("atrio-hr-departments", onChange);
     return () => {
       cancelled = true;
-      window.removeEventListener("hotcol-hr-departments", onChange);
+      window.removeEventListener("atrio-hr-departments", onChange);
     };
   }, []);
 

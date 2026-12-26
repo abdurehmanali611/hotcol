@@ -1,6 +1,6 @@
 /** Notify kitchen/bar terminals that the cashier changed today's order queue. */
-const CHANNEL = "hotcol-cafe-orders";
-const STORAGE_KEY = "hotcol_cafe_orders_bump";
+const CHANNEL = "atrio-cafe-orders";
+const STORAGE_KEY = "atrio_cafe_orders_bump";
 
 export function notifyCafeOrdersChanged(): void {
   if (typeof window === "undefined") return;

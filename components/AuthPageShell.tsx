@@ -39,14 +39,14 @@ export const AUTH_BUTTON =
 function BrandMark({ size = "md" }: { size?: "sm" | "md" }) {
   return (
     <div className="flex items-center gap-3.5">
-      <div
+      <img
+        src="/assets/atrio-icon.png"
+        alt="Atrio"
         className={cn(
-          "auth-mark-glow relative flex items-center justify-center rounded-xl bg-linear-to-br from-violet-300 via-fuchsia-500 to-indigo-700 font-bold text-white ring-1 ring-violet-200/40",
-          size === "sm" ? "h-10 w-10 text-base" : "h-12 w-12 text-lg",
+          "auth-mark-glow rounded-xl object-cover ring-1 ring-violet-200/40",
+          size === "sm" ? "h-10 w-10" : "h-12 w-12",
         )}
-      >
-        H
-      </div>
+      />
       <div className="leading-tight">
         <p
           className={cn(
@@ -54,7 +54,7 @@ function BrandMark({ size = "md" }: { size?: "sm" | "md" }) {
             size === "sm" ? "text-lg" : "text-[1.45rem]",
           )}
         >
-          HOSTPILOT
+          ATRIO
         </p>
         <p
           className={cn(

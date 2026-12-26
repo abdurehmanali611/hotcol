@@ -1,7 +1,7 @@
-/** HostPilot system + Apex Solution branding (public/assets). */
-export const HOTCOL_SYSTEM = {
-  name: "HostPilot",
-  logoPath: "/assets/favicon.jpg",
+/** Atrio system + Apex Solution branding (public/assets). */
+export const ATRIO_SYSTEM = {
+  name: "Atrio",
+  logoPath: "/assets/atrio-icon.png",
 } as const;
 
 export const APEX_SOLUTION = {

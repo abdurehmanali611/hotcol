@@ -1,14 +1,14 @@
-# HotCol HR + Employee ESS Implementation Plan
+# Atrio HR + Employee ESS Implementation Plan
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** Ship Phase A (OTP portal, `hotcol-emp` ESS shell, unified notifications, Apex toggles, biometric code gated by switch, employee capability grants, Finance HR tasks when subscribed) then Phase B+ PRD slices; use the feature catalog below to lock **who approves** (Manager / Finance / Supervisor) before coding those features.
 
-**Architecture:** Approach 1 — `hotcol-user` GraphQL for staff HR + Finance HR surfaces; `hotcol-emp` GraphQL for employee OTP/ESS + **granted capabilities** (e.g. supervisor leave approve); `hotcol` Apex for café `hrSoloManagerEnabled` + `hrBiometricsEnabled`; shared MySQL. **Finance role tasks are module-gated:** Inventory+Financial Management → inventory finance queues only; HR Module+Financial Management → HR finance (payroll/payslips/tax/pension) tasks; all three → both. Notifications are one channel (bell). OTP hire preview → HR only; OTP reset → Manager approve → Manager preview only; first login forces PIN change and clears preview.
+**Architecture:** Approach 1 — `hotcol-user` GraphQL for staff HR + Finance HR surfaces; `hotcol-emp` GraphQL for employee OTP/ESS + **granted capabilities** (e.g. supervisor leave approve); `atrio` Apex for café `hrSoloManagerEnabled` + `hrBiometricsEnabled`; shared MySQL. **Finance role tasks are module-gated:** Inventory+Financial Management → inventory finance queues only; HR Module+Financial Management → HR finance (payroll/payslips/tax/pension) tasks; all three → both. Notifications are one channel (bell). OTP hire preview → HR only; OTP reset → Manager approve → Manager preview only; first login forces PIN change and clears preview.
 
-**Tech Stack:** Next.js (user/emp/apex), GraphQL + Prisma/MySQL (`hr_employee`, `tenant_account`), JWT sessions, HotCol UI (sidebar, bell, sonner, InputOTP), bcrypt/argon for OTP hash.
+**Tech Stack:** Next.js (user/emp/apex), GraphQL + Prisma/MySQL (`hr_employee`, `tenant_account`), JWT sessions, Atrio UI (sidebar, bell, sonner, InputOTP), bcrypt/argon for OTP hash.
 
-**Spec:** `docs/superpowers/specs/2026-09-25-hotcol-hr-ess-design.md`
+**Spec:** `docs/superpowers/specs/2026-09-25-atrio-hr-ess-design.md`
 
 ## Global Constraints
 
@@ -19,7 +19,7 @@
 - Biometrics: implement code; runtime only when `hrBiometricsEnabled === true`; otherwise HR manual clock in/out.
 - Emp API always scopes by JWT `employeeId` + tenant; **capability grants** may widen allowlisted mutations (e.g. approve leave for assigned scope only).
 - **Finance (**`Role=Finance`**)** requires `Financial Management`. UI/API tasks further split by whether tenant also has `Inventory` and/or `HR Module` (see Part 0b).
-- Polish both `hotcol-user` and `hotcol-emp` to match HotCol patterns.
+- Polish both `hotcol-user` and `hotcol-emp` to match Atrio patterns.
 - Plan covers PRD backlog; implement A → test → B slices.
 
 ---
@@ -183,7 +183,7 @@ Employees in `hotcol-emp` remain ESS-only by default. HR Manager (or Manager) ma
 | `hotcol-user/lib/hrNotifications.ts`       | Client helpers for bell (mirror inventory pattern)                                                                                                                                        |
 | `hotcol-emp/BackEnd/`                      | GraphQL server (pattern from `hotcol-room`): `employeeGraphql.js`, supervisor leave decide when capability granted                                                                        |
 | `hotcol-emp/app/*`                         | Login OTP, force change PIN, home, ESS panels, supervisor leave queue, notification bell                                                                                                  |
-| `hotcol/…` (Apex)                          | Modules UI toggles for `hrSoloManagerEnabled` + `hrBiometricsEnabled` on café HR Module tenants                                                                                           |
+| `atrio/…` (Apex)                          | Modules UI toggles for `hrSoloManagerEnabled` + `hrBiometricsEnabled` on café HR Module tenants                                                                                           |
 | `hotcol-user/BackEnd/hrBiometric*.js`      | Device adapter stubs; no-op unless tenant flag on                                                                                                                                         |
 
 
@@ -197,7 +197,7 @@ Sync schema: after `hotcol-user` Prisma migrate, refresh `hotcol-emp/BackEnd/pri
 
 **Files:**
 
-- Modify: `docs/superpowers/plans/2026-09-25-hotcol-hr-ess-implementation.md` (this file, Part 0a–0c)
+- Modify: `docs/superpowers/plans/2026-09-25-atrio-hr-ess-implementation.md` (this file, Part 0a–0c)
 
 - [x] **Step 1:** Fill **Your decision** for F01–F49 (at least F01–F25 + F47–F49 for Phase A).
 - [x] **Step 2:** Answer Part 0b questions (F19 actor; F18 mark-paid).
@@ -206,7 +206,7 @@ Sync schema: after `hotcol-user` Prisma migrate, refresh `hotcol-emp/BackEnd/pri
 - [x] **Step 5:** Commit matrix decisions.
 
 ```bash
-git add docs/superpowers/plans/2026-09-25-hotcol-hr-ess-implementation.md
+git add docs/superpowers/plans/2026-09-25-atrio-hr-ess-implementation.md
 git commit -m "docs: lock HR approval, Finance module tasks, supervisor capabilities"
 ```
 
@@ -264,7 +264,7 @@ git commit -m "feat(hr): schema for portal OTP, notifications, flags, capabiliti
 
 - [x] **Step 1:** Write failing tests for generate/normalize/validate/hash-verify.
 - [x] **Step 2:** Run tests — expect FAIL (module missing).
-- [x] **Step 3:** Implement `hrPortalOtp.js` (bcrypt cost same family as other HotCol password hashes).
+- [x] **Step 3:** Implement `hrPortalOtp.js` (bcrypt cost same family as other Atrio password hashes).
 - [x] **Step 4:** Run tests — expect PASS.
 - [x] **Step 5:** Commit.
 
@@ -337,7 +337,7 @@ git commit -m "feat(hr): hire OTP issue and Manager-approved OTP reset"
 **Files:**
 
 - Modify: `hotcol-user/BackEnd/prisma/schema.prisma` (flags already in Task 1)
-- Modify: Apex `hotcol` modules/tenant UI (locate waiter ordering toggle; clone for HR Module café)
+- Modify: Apex `atrio` modules/tenant UI (locate waiter ordering toggle; clone for HR Module café)
 - Modify: `hotcol-user/lib/hrCapabilities.ts`, `components/hr/HrDashboard.tsx`, credential grant UI labels
 - Modify: GraphQL tenant snapshot to expose `hrSoloManagerEnabled`, `hrBiometricsEnabled`
 
@@ -410,7 +410,7 @@ git commit -m "feat(hr): supervisor leave capability for employees in hotcol-emp
 
 ### Task 6: Biometric gateway — **CANCELLED**
 
-> **Cancelled (locked):** Devices collect punches themselves; no HotCol biometric gateway/adapters in Phase A.
+> **Cancelled (locked):** Devices collect punches themselves; no Atrio biometric gateway/adapters in Phase A.
 > Apex `hrBiometricsEnabled` toggle remains for future use; attendance stays manual clock (F11) + Manager-approved corrections (F12).
 > See `docs/superpowers/specs/2026-09-26-hr-approval-hierarchies-design.md`.
 
@@ -459,7 +459,7 @@ git commit -m "feat(hr): supervisor leave capability for employees in hotcol-emp
 - Consumes: Task 7 session JWT.
 - Produces: if `mustChangeOtp`, redirect all routes to change-otp until cleared.
 
-- [x] **Step 1:** Polished login (HotCol look, InputOTP supporting alphanumeric — do not strip letters).
+- [x] **Step 1:** Polished login (Atrio look, InputOTP supporting alphanumeric — do not strip letters).
 - [x] **Step 2:** Force change OTP gate.
 - [x] **Step 3:** Home + notification bell (list/mark read/href).
 - [x] **Step 4:** ESS: profile (photo), own leave request/list, own attendance view, own payslips — GraphQL scoped; if `leave_approve_supervisor` capability, show team leave queue (Task 5c).
@@ -585,7 +585,7 @@ Implement in order below unless you reprioritize. Each slice: schema → GraphQL
 
 ## Execution handoff
 
-Plan locked for Phase A actors: `docs/superpowers/plans/2026-09-25-hotcol-hr-ess-implementation.md`.
+Plan locked for Phase A actors: `docs/superpowers/plans/2026-09-25-atrio-hr-ess-implementation.md`.
 
 **Task 0 status:** Decisions locked in Part 0a–0c. Remaining Task 0 step: commit this plan file (Step 5), then start Task 1.
 

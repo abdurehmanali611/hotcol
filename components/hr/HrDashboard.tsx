@@ -355,7 +355,7 @@ export function HrDashboard({
       setIncidents(inc);
       setSelectedPeriodId((current) => current ?? pr[0]?.id ?? null);
       if (typeof window !== "undefined") {
-        window.dispatchEvent(new Event("hotcol-hr-refresh"));
+        window.dispatchEvent(new Event("atrio-hr-refresh"));
       }
     } catch (e) {
       notifyApiFailure(e, "Could not load HR data");

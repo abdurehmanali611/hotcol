@@ -1,5 +1,5 @@
 {
-  "name": "hotcol-user",
+  "name": "atrio-user",
   "version": "0.1.0",
   "private": true,
   "scripts": {
@@ -10,6 +10,9 @@
     "typecheck": "tsc --noEmit",
     "backend:build": "npm run build --prefix BackEnd",
     "validate": "npm run lint && npm run typecheck && npm run build && npm run backend:build"
+  },
+  "engines": {
+    "node": ">=22.18.0"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.2.2",

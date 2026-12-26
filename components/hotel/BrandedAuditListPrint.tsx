@@ -5,7 +5,7 @@ import { useRef } from "react";
 import { Printer } from "lucide-react";
 import { useReactToPrint } from "react-to-print";
 import { Button } from "@/components/ui/button";
-import { APEX_SOLUTION, HOTCOL_SYSTEM } from "@/constants/branding";
+import { APEX_SOLUTION, ATRIO_SYSTEM } from "@/constants/branding";
 import type {
   AuditPrintFilterLine,
   AuditPrintSummaryRow,
@@ -118,15 +118,15 @@ export function BrandedAuditListPrintActions<T>({
               </div>
 
               <div className="inactive-audit-print-brand-right">
-                <div className="inactive-audit-print-hotcol-badge">
+                <div className="inactive-audit-print-atrio-badge">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
-                    src={HOTCOL_SYSTEM.logoPath}
-                    alt={HOTCOL_SYSTEM.name}
-                    className="inactive-audit-print-hotcol-logo"
+                    src={ATRIO_SYSTEM.logoPath}
+                    alt={ATRIO_SYSTEM.name}
+                    className="inactive-audit-print-atrio-logo"
                   />
-                  <span className="inactive-audit-print-hotcol-name">
-                    {HOTCOL_SYSTEM.name}
+                  <span className="inactive-audit-print-atrio-name">
+                    {ATRIO_SYSTEM.name}
                   </span>
                 </div>
                 <p className="inactive-audit-print-meta">Printed {printedAt}</p>
@@ -257,8 +257,8 @@ export function BrandedAuditListPrintActions<T>({
               <div className="inactive-audit-print-apex-right">
                 <p>
                   Powered by{" "}
-                  <span className="inactive-audit-print-hotcol-inline">
-                    {HOTCOL_SYSTEM.name}
+                  <span className="inactive-audit-print-atrio-inline">
+                    {ATRIO_SYSTEM.name}
                   </span>{" "}
                   inventory
                 </p>
